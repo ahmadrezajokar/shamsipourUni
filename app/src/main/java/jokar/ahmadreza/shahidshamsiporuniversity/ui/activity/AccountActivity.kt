@@ -1,0 +1,246 @@
+package jokar.ahmadreza.shahidshamsiporuniversity.ui.activity
+
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.os.Build
+import android.util.Log
+import android.view.View
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.cardview.widget.CardView
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.lifecycleScope
+import com.bumptech.glide.Glide
+import com.pranavpandey.android.dynamic.toasts.DynamicToast
+import dagger.hilt.android.AndroidEntryPoint
+import jokar.ahmadreza.shahidshamsiporuniversity.R
+import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
+import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityAccountBinding
+import jokar.ahmadreza.shahidshamsiporuniversity.model.InfoAccountModel
+import jokar.ahmadreza.shahidshamsiporuniversity.model.UInfoAccountModel
+import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+
+@AndroidEntryPoint
+class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_account) {
+
+    var boolean = false
+    override fun init() {
+        lifecycleScope.launch {
+            DynamicToast.make(this@AccountActivity,"در حال دریافت اطلاعات...").show()
+            delay(1000)
+            findInformationAccountServer()
+        }
+    }
+
+    override fun event() {
+        binding?.apply {
+            btnEditInformation.setOnClickListener {
+configServer()
+            }
+            edit.setOnClickListener {
+                DynamicToast.makeSuccess(this@AccountActivity,"در حالت ادیت هستید").show()
+                boolean = true
+                binding?.btnEditInformation?.visibility = View.VISIBLE
+                binding?.editName?.isEnabled = true
+                binding?.editLastName?.isEnabled = true
+                binding?.editNumberPhone?.isEnabled = true
+                binding?.editEmail?.isEnabled = true
+            }
+            profileAvater.setOnClickListener {
+                if (boolean == true) {
+                    dialog()
+                }else{
+                    DynamicToast.makeWarning(this@AccountActivity,"شما باید دکمه ادیت را بزنید").show()
+                }
+            }
+        }
+    }
+
+    override fun activityB(): Activity = this@AccountActivity
+
+
+    private fun initFVBInfo(response: NetworkResult.Success<InfoAccountModel>) {
+        binding?.editName?.setText(response.data?.first_name.toString())
+        binding?.editLastName?.setText(response.data?.last_name.toString())
+        binding?.editNumberPhone?.setText(response.data?.phone_number.toString())
+        binding?.editNationalNumber?.setText(response.data?.national_number.toString())
+        binding?.editTypeFiled?.setText(response.data?.field_study)
+        binding?.editCodeStudent?.setText(response.data?.username.toString())
+        binding?.editEmail?.setText(response.data?.email.toString())
+        binding?.editSide?.setText(response.data?.user_type)
+        Glide.with(this@AccountActivity)
+            .load(response.data?.profile_picture)
+            .into(binding!!.profileAvater)
+        if (binding?.editName?.text.toString()
+                .isEmpty() or (binding?.editName?.text.toString() == "null")
+        ) {
+            binding?.editName?.setText("نام ثبت نشده است")
+        }
+        if (binding?.editLastName?.toString()
+                ?.isEmpty() == true or (binding?.editLastName?.text.toString() == "null")
+        ) {
+            binding?.editLastName?.setText("نام خانوادگی ثبت نشده است")
+        }
+        if (binding?.editNumberPhone?.text.toString()
+                .isEmpty() or (binding?.editNumberPhone?.text.toString() == "null")
+        ) {
+            binding?.editNumberPhone?.setText("شماره همراه ثبت نشده است")
+        }
+        if (binding?.editNationalNumber?.text.toString()
+                .isEmpty() or (binding?.editNationalNumber?.text.toString() == "null")
+        ) {
+            binding?.editNationalNumber?.setText("کد ملی ثبت نشده است")
+        }
+        if (binding?.editTypeFiled?.text.toString().trim()
+                .isEmpty() or (binding?.editTypeFiled?.text.toString() == "null")
+        ) {
+            binding?.editTypeFiled?.setText("رشته تحصیلی دانشجو ثبت نشده است")
+        }
+        if (binding?.editCodeStudent?.text.toString()
+                .isEmpty() or (binding?.editCodeStudent?.text.toString() == "null")
+        ) {
+            binding?.editCodeStudent?.setText("شماره دانشجویی ثبت نشده است")
+        }
+        if (binding?.editEmail?.text.toString()
+                .isEmpty() or (binding?.editEmail?.text.toString() == "null")
+        ) {
+            binding?.editEmail?.setText("ایمیل ثبت نشده است")
+        }
+        if (binding?.editSide?.text.toString()
+                .isEmpty() or (binding?.editSide?.text.toString() == "null")
+        ) {
+            binding?.editSide?.setText("نوع اکانت ثبت نشده است")
+        }
+        DynamicToast.make(this@AccountActivity, "اطلاعات با موفقیت دریافت شد").show()
+    }
+
+    private fun dialog() {
+        dialogBottomNavigation(this@AccountActivity, R.layout.layout_dialog_camera_gallery).apply {
+            findViewById<CardView>(R.id.btn_camera).apply {
+                this?.setOnClickListener {
+                    intentBase(this@AccountActivity, Camera::class.java)
+                    dismiss()
+                }
+            }
+            findViewById<CardView>(R.id.btn_Gallery).apply {
+                this?.setOnClickListener {
+                    gallery()
+                    dismiss()
+                }
+            }
+        }
+    }
+
+    private fun gallery() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_DENIED) {
+                val permissions = arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+                requestPermissions(permissions, PERMISSION_CODE)
+            } else {
+                chooseImageGallery();
+            }
+        } else {
+            chooseImageGallery();
+        }
+    }
+
+    companion object {
+        private val IMAGE_CHOOSE = 1000;
+        private val PERMISSION_CODE = 1001;
+    }
+
+    private fun chooseImageGallery() {
+        val intent = Intent(Intent.ACTION_PICK)
+        intent.type = "image/*"
+        resultLauncher.launch(intent)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int, permissions: Array<String>,
+        grantResults:
+        IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == RESULT_OK) {
+            when (requestCode) {
+                PERMISSION_CODE -> {
+                    if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                        chooseImageGallery()
+                    } else {
+                        Toast.makeText(this, "Permission denied", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+    }
+
+
+    var resultLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                // There are no request codes
+                val data: Intent? = result.data
+//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+//                    Glide.with(this@AccountActivity)
+//                        .load(dataDir.absoluteFile)
+//                        .into(binding!!.profileAvater)
+//                }
+
+            }
+        }
+
+
+    private fun findInformationAccountServer() {
+        viewModel.findInfoAccount()
+        viewModel.response.observe(this) { response ->
+            when (response) {
+                is NetworkResult.Success -> {
+                    sharedPref.saveInformationAccount(
+                        first_name = response.data?.first_name.toString(),
+                        last_name = response.data?.last_name.toString(),
+                        phone_number = response.data?.phone_number.toString(),
+                        last_login = response.data?.last_login.toString(),
+                        username = response.data?.username.toString(),
+                        email = response.data?.email.toString(),
+                        user_type = response.data?.user_type.toString(),
+                        field_study = response.data?.field_study.toString(),
+                        national_number = response.data?.national_number.toString(),
+                        profile_picture = response.data?.profile_picture.toString()
+                    )
+                    initFVBInfo(response)
+                }
+                is NetworkResult.Error -> {
+                    DynamicToast.makeError(
+                        this, " لطفا اینترنت خود را چک کنید"
+                    ).show()
+                    Log.e(
+                        "ahmadreza",
+                        "getInformationAccountServer: " + response.message.toString()
+                    )
+                }
+                is NetworkResult.Loading -> {
+                    DynamicToast.make(this, "Please Wait").show()
+                }
+                else -> {}
+            }
+        }
+    }
+
+
+    private fun configServer() {
+        lifecycleScope.launch {
+            viewModel.fetchUpdateInfo(UInfoAccountModel(
+                first_name = binding?.editName?.text.toString()
+                .trim(),
+                last_name = binding?.editLastName?.text.toString().trim(),
+                phone_number = binding?.editNumberPhone?.text.toString().trim().toLong()
+            ))
+        }
+    }
+}

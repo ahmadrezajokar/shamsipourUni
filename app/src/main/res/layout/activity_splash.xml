@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/_30sdp"
+            android:src="@drawable/uni_shamsi" />
+
+        <com.dx.dxloadingbutton.lib.LoadingButton
+            android:id="@+id/btn_try_again_internet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_margin="@dimen/_10sdp"
+            app:lb_btnColor="@color/blue"
+            app:lb_btnText="تلاش مجدد"
+            app:lb_cornerRadius="@dimen/_10sdp"
+            android:visibility="gone"
+            app:lb_textColor="@color/white" />
+    </FrameLayout>
+</layout>

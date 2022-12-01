@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">دانشکده شهید شمسی پور</string>
+    <string name="home"> خانه</string>
+    <string name="profile"> حساب کاربری</string>
+    <string name="setting">تنظیمات</string>
+    <string name="layer"> دسته بندی</string>
+    <string name="name">نام</string>
+    <string name="last_name">نام و نام خانوادگی</string>
+    <string name="city">شهر محل سکونت</string>
+    <string name="number_phone">شماره همراه</string>
+    <string name="code_country">شماره ملی</string>
+    <string name="type_filed">رشته تحصیلی</string>
+    <string name="edit_account">ویرایش حساب کاربری</string>
+    <string name="change_password">تغییر رمز ورود</string>
+    <string name="save_ticket">ثبت تیکت</string>
+    <string name="message">پیام ها</string>
+    <string name="logout">خروج از حساب کاربری</string>
+    <string name="type_text_chat">پیام خود را بنویسید...</string>
+    <string name="messanger">گفتگو</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="group_new">گروه جدید</string>
+    <string name="channel_new">کانال جدید</string>
+    <string name="name_group">نام گروه</string>
+    <string name="ticket">تیکت</string>
+    <string name="delate_ticket">حذف تیکت</string>
+    <string name="edit_ticket">ویرایش تیکت</string>
+    <string name="support">ارتباط با ما</string>
+    <string name="password">رمز ورود</string>
+    <string name="current_password">تایید رمز جدید</string>
+    <string name="new_password">رمز جدید</string>
+    <string name="save_nobat">ثبت نوبت</string>
+    <string name="username">نام کاربری</string>
+    <string name="login">ورود</string>
+    <string name="email">ایمیل</string>
+    <string name="code_student">کد دانشجویی</string>
+    <string name="user_type">نوع اکانت</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="start_capture">Start Capture</string>
+    <string name="stop_capture">Stop Capture</string>
+    <string name="Camera">دوربین</string>
+    <string name="gallery">گالری</string>
+</resources>

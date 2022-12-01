@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:layoutDirection="rtl"
+            android:orientation="vertical"
+            android:textDirection="rtl"
+            tools:ignore="MissingClass">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/crd_code_student"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_30sdp"
+                app:cardCornerRadius="@dimen/_30sdp"
+                app:cardElevation="@dimen/_30sdp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/cover_edit_text"
+                    >
+
+                    <EditText
+                        android:id="@+id/edit_user_name"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:autofillHints="name"
+                        android:background="@android:color/transparent"
+                        android:hint="@string/username"
+                        android:inputType="text"
+                        android:padding="@dimen/_15sdp"
+                        android:textColorHint="@color/whiteandblack"
+                        android:textCursorDrawable="@color/cardview_dark_background" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/crd_password_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_30sdp"
+                app:cardCornerRadius="@dimen/_30sdp"
+                app:cardElevation="@dimen/_30sdp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/cover_edit_text"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    tools:ignore="MissingConstraints">
+
+                    <EditText
+                        android:id="@+id/edit_password_login"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:autofillHints="name"
+                        android:background="@android:color/transparent"
+                        android:hint="@string/password"
+                        android:inputType="text"
+                        android:padding="@dimen/_15sdp"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/whiteandblack"
+                        android:textCursorDrawable="@color/cardview_dark_background" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <com.dx.dxloadingbutton.lib.LoadingButton
+                android:id="@+id/btn_login"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginStart="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_30sdp"
+                app:lb_btnColor="@color/blue"
+                app:lb_btnText="@string/login"
+                app:lb_cornerRadius="@dimen/_30sdp"
+                app:lb_textColor="@color/white" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</layout>

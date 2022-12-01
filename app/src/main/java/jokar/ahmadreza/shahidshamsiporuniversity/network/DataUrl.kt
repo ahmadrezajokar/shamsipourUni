@@ -1,0 +1,11 @@
+package jokar.ahmadreza.shahidshamsiporuniversity.network
+
+class DataUrl   {
+    companion object {
+        const val BASE_URL = "http://185.231.59.187:8000/"
+        const val login = "api/account-auth/login/"
+        const val infoAccount = "api/account/info/"
+        const val change_password = "api/account-auth/change_password/"
+        const val infoImage = "api/account-auth/change-password/"
+    }
+}
