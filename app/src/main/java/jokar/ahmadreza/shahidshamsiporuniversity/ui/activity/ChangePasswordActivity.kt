@@ -8,6 +8,7 @@ import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityChangePasswordBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.ChangePasswordModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -29,20 +30,22 @@ class ChangePasswordActivity :
         lifecycleScope.launch {
             binding?.btnChangePassword?.startLoading()
             if (binding?.editPassword?.text.toString()
-                    .isNotEmpty() && binding?.editCurrentPassword?.toString()!!
-                    .isNotEmpty() && binding?.editNewPassword?.text.toString().isNotEmpty()
+                    .isNotEmpty() && binding?.editNewPassword?.text.toString()
+                    .isNotEmpty()
             ) {
-                try {
-                    val log = viewModel.findChangePassword(ChangePasswordModel(
-                        binding?.editPassword?.text.toString(),
-                        binding?.editNewPassword?.text.toString()))
+                if (viewModel.findChangePassword(ChangePasswordModel(
+                        oldPassword = binding?.editPassword?.text.toString().trim(),
+                        newPassword = binding?.editNewPassword?.text.toString()
+                            .trim())).isSuccessful
+                ) {
                     binding?.btnChangePassword?.loadingSuccessful()
                     DynamicToast.makeSuccess(this@ChangePasswordActivity,
                         "رمز ورود با موفقیت تغییر کرد").show()
+                    delay(1000)
                     finish()
-
-                } catch (e: Exception) {
-                    DynamicToast.makeError(this@ChangePasswordActivity, " متاسفانه مشکلی پیش آمده")
+                } else {
+                    DynamicToast.makeError(this@ChangePasswordActivity,
+                        " متاسفانه مشکلی پیش آمده")
                         .show()
                     binding?.btnChangePassword?.loadingFailed()
                 }
@@ -63,4 +66,5 @@ class ChangePasswordActivity :
             initConfigSeverChangePassword()
         }
     }
+
 }

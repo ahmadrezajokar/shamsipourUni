@@ -105,27 +105,6 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
                         "فرهنگی و دانشجویی" -> {
 
                         }
-                        "اطلاعیه گروه های آموزشی" -> {
-                            dialogBottomNavigation(
-                                this@PageActivity,
-                                R.layout.layout_page_no_bat
-                            ).apply {
-                                this.findViewById<TextView>(R.id.txt_no_bat)?.apply {
-//                                    text = Context.TxtNoBat
-
-                                }
-                                this.findViewById<LoadingButton>(R.id.btn_loading_save_no_bat)
-                                    ?.apply {
-                                        setOnClickListener {
-                                            DynamicToast.makeSuccess(
-                                                this@PageActivity,
-                                                "با موفقیت نوبت شما ثبت شد"
-                                            ).show()
-                                            dismiss()
-                                        }
-                                    }
-                            }
-                        }
                         "گروه کامپیوتر" -> {
 
                         }
@@ -184,7 +163,6 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
                 list.add(Grouping("فرهنگی و دانشجویی", R.drawable.university))
             }
             "گروه های آموزشی" -> {
-                list.add(Grouping("اطلاعیه گروه های آموزشی", R.drawable.boss))
                 list.add(Grouping("گروه کامپیوتر", R.drawable.university))
                 list.add(Grouping("گروه حسابداری و مدیریت", R.drawable.university))
                 list.add(Grouping("گروه برق و الکترونیک", R.drawable.university))
@@ -193,10 +171,6 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
             "اعضای هیئت علمی" -> {
 //                list.add(Grouping("فارغ التحصیلات", R.drawable.boss))
 //                list.add(Grouping("معافیت تحصیلی", R.drawable.university))
-            }
-            "گروه های آموزشی" -> {
-                list.add(Grouping("سامانه آموزشی بوستان", R.drawable.boss))
-                list.add(Grouping("معافیت تحصیلی", R.drawable.university))
             }
             "خدمات الکترونیک" -> {
 //                list.add(Grouping("فارغ التحصیلات", R.drawable.boss))

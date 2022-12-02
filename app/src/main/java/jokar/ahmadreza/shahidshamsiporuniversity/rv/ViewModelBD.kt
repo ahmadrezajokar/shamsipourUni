@@ -3,15 +3,17 @@ package jokar.ahmadreza.shahidshamsiporuniversity.rv
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.ChangePasswordModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.InfoAccountModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.LoginModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.UInfoAccountModel
 import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import okhttp3.MultipartBody
 import javax.inject.Inject
+
 
 @HiltViewModel
 class ViewModelBD @Inject constructor
@@ -30,6 +32,13 @@ class ViewModelBD @Inject constructor
         repositoryBD.findInfoAccount().collect { values -> _response.value = values }
     }
 
-    suspend fun findChangePassword(changePasswordModel: ChangePasswordModel) = repositoryBD.fetchChangePassword(changePasswordModel)
+    suspend fun findChangePassword(changePasswordModel: ChangePasswordModel) =
+        repositoryBD.fetchChangePassword(changePasswordModel)
+
+    fun fetchPhotoUpdate(profileAvatar: MultipartBody.Part) =
+        viewModelScope.launch(Dispatchers.IO) {
+            repositoryBD.fetchPhotoUpdate(profileAvatar)
+        }
+
 
 }

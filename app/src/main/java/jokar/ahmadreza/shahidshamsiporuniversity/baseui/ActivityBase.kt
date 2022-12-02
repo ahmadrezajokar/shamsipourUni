@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -32,9 +33,13 @@ import jokar.ahmadreza.shahidshamsiporuniversity.rv.ViewModelBD
 import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.AccountActivity
 import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.ChangePasswordActivity
 import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.LoginActivity
-import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.MessageActivity
 import jokar.ahmadreza.shahidshamsiporuniversity.utils.SharedPref
 import me.ibrahimsn.lib.SmoothBottomBar
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.File
+import java.io.FileOutputStream
 
 //base Activity
 abstract class ActivityBase<VB : ViewBinding>(
@@ -55,12 +60,10 @@ abstract class ActivityBase<VB : ViewBinding>(
         init()
         event()
     }
-
     abstract fun activityB(): Activity
     abstract fun init()
     abstract fun event()
-
-    private fun setupNavFragment(idBottomBar: SmoothBottomBar?) {
+    fun setupNavFragment(idBottomBar: SmoothBottomBar?) {
         navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHostFragment.navController
@@ -73,12 +76,8 @@ abstract class ActivityBase<VB : ViewBinding>(
         val menu = popupMenu.menu
         idBottomBar?.setupWithNavController(menu, navController)
     }
-
-
     //create object in class
     fun <T : Any> initiate(obj: T) = obj
-
-
     //create adapter recycleView Without animation
     fun <M : Any, VB : ViewBinding> adapterFunBaseDefult(
         recyclerView: RecyclerView?,
@@ -94,7 +93,6 @@ abstract class ActivityBase<VB : ViewBinding>(
         }
         return s
     }
-
     //create adapter recycleView by animation
     fun <M : Any, VB : ViewBinding> adapterFunBaseAnimation(
         recyclerView: RecyclerView?, list: ArrayList<M>, manager: LinearLayoutManager,
@@ -122,19 +120,16 @@ abstract class ActivityBase<VB : ViewBinding>(
         }
         return s
     }
-
     //base intent activity and activity
     fun intentBase(context: Context, class2: Class<*>): Intent {
         val intent = Intent(context, class2)
         startActivity(intent)
         return intent
     }
-
     // open drawer in start
     fun drawerLayoutOpenDrawer(drawerlayout: DrawerLayout) {
         drawerlayout.openDrawer(GravityCompat.START)
     }
-
     // bottom dialog navigation base code
     fun dialogBottomNavigation(context: Context, layoutRes: Int): BottomSheetDialog {
         val dialog = BottomSheetDialog(context)
@@ -142,7 +137,6 @@ abstract class ActivityBase<VB : ViewBinding>(
         dialog.show()
         return dialog
     }
-
     // check true and false internet phone device
     fun isNetworkConnected(): Boolean {
         //1
@@ -160,7 +154,6 @@ abstract class ActivityBase<VB : ViewBinding>(
         return networkCapabilities != null && networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
 
     }
-
     // base navigation menu recycleview adapter item
     fun initRecycleViewNavigationMenu(
         recyclerView: RecyclerView?,
@@ -183,7 +176,7 @@ abstract class ActivityBase<VB : ViewBinding>(
                         "ثبت تیکت" -> {
                         }
                         "پیام ها" -> {
-                            startActivity(Intent(activityB(), MessageActivity::class.java))
+                            //   startActivity(Intent(activityB(), MessageActivity::class.java))
                         }
                         "پشتیبانی" -> {
                         }
@@ -207,5 +200,16 @@ abstract class ActivityBase<VB : ViewBinding>(
         }
     }
 
+    fun uploadFileImageToServer(url: Uri): MultipartBody.Part {
+        val fileDir = applicationContext.filesDir
+        val file = File(fileDir, "image.png")
+        val inputStream = url.let { contentResolver.openInputStream(it) }
+        val outputStream = FileOutputStream(file)
+        inputStream!!.copyTo(outputStream)
+        val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
+        val part =
+            MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
+        return part
+    }
 
 }

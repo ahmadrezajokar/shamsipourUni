@@ -1,11 +1,9 @@
 package jokar.ahmadreza.shahidshamsiporuniversity.network
 
-import jokar.ahmadreza.shahidshamsiporuniversity.model.ChangePasswordModel
-import jokar.ahmadreza.shahidshamsiporuniversity.model.InfoAccountModel
-import jokar.ahmadreza.shahidshamsiporuniversity.model.LoginModel
-import jokar.ahmadreza.shahidshamsiporuniversity.model.UInfoAccountModel
+import jokar.ahmadreza.shahidshamsiporuniversity.model.*
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -13,7 +11,7 @@ import retrofit2.http.*
 interface Api {
 
     @POST(DataUrl.login)
-    suspend fun findCheckLogin(@Body loginModel: LoginModel?): Response<LoginModel>
+    suspend fun fetchCheckLogin(@Body loginModel: LoginModel?): Response<LoginModel>
 
     @PUT(DataUrl.infoAccount)
     suspend fun fetchUpdateInfo(@Body uInfoAccountModel: UInfoAccountModel?): Response<UInfoAccountModel>
@@ -24,4 +22,7 @@ interface Api {
     @PUT(DataUrl.change_password)
     suspend fun fetchChangePassword(@Body changePasswordModel: ChangePasswordModel): Response<ChangePasswordModel>
 
+    @Multipart
+    @POST(DataUrl.photoUpdate)
+    suspend fun fetchPhotoUpdate(@Part profileAvatar: MultipartBody.Part): ResponseBody
 }

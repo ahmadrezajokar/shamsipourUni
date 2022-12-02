@@ -213,7 +213,6 @@ abstract class FragmentBase<VB : ViewBinding>(private val inflate: Inflate<VB>) 
                 }
             }
     }
-
     private fun statusCheck(context: Context, getLocationCheck: (Boolean) -> Unit) {
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager?
         if (!manager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)) {

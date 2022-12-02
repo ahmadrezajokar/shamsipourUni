@@ -6,12 +6,12 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Build
+import android.provider.MediaStore
 import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.cardview.widget.CardView
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.pranavpandey.android.dynamic.toasts.DynamicToast
@@ -24,27 +24,29 @@ import jokar.ahmadreza.shahidshamsiporuniversity.model.UInfoAccountModel
 import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import okhttp3.MultipartBody
+import java.io.IOException
 
 
 @AndroidEntryPoint
 class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_account) {
 
     var boolean = false
+    var serverBoolean = true
     override fun init() {
         lifecycleScope.launch {
-            DynamicToast.make(this@AccountActivity,"در حال دریافت اطلاعات...").show()
+            DynamicToast.make(this@AccountActivity, "در حال دریافت اطلاعات...").show()
             delay(1000)
             findInformationAccountServer()
         }
     }
-
     override fun event() {
         binding?.apply {
             btnEditInformation.setOnClickListener {
-configServer()
+                configServer()
             }
             edit.setOnClickListener {
-                DynamicToast.makeSuccess(this@AccountActivity,"در حالت ادیت هستید").show()
+                DynamicToast.makeSuccess(this@AccountActivity, "در حالت ویرایش هستید").show()
                 boolean = true
                 binding?.btnEditInformation?.visibility = View.VISIBLE
                 binding?.editName?.isEnabled = true
@@ -55,16 +57,14 @@ configServer()
             profileAvater.setOnClickListener {
                 if (boolean == true) {
                     dialog()
-                }else{
-                    DynamicToast.makeWarning(this@AccountActivity,"شما باید دکمه ادیت را بزنید").show()
+                } else {
+                    DynamicToast.makeWarning(this@AccountActivity, "شما باید دکمه ویرایش را بزنید")
+                        .show()
                 }
             }
         }
     }
-
     override fun activityB(): Activity = this@AccountActivity
-
-
     private fun initFVBInfo(response: NetworkResult.Success<InfoAccountModel>) {
         binding?.editName?.setText(response.data?.first_name.toString())
         binding?.editLastName?.setText(response.data?.last_name.toString())
@@ -73,10 +73,8 @@ configServer()
         binding?.editTypeFiled?.setText(response.data?.field_study)
         binding?.editCodeStudent?.setText(response.data?.username.toString())
         binding?.editEmail?.setText(response.data?.email.toString())
-        binding?.editSide?.setText(response.data?.user_type)
-        Glide.with(this@AccountActivity)
-            .load(response.data?.profile_picture)
-            .into(binding!!.profileAvater)
+
+
         if (binding?.editName?.text.toString()
                 .isEmpty() or (binding?.editName?.text.toString() == "null")
         ) {
@@ -117,14 +115,25 @@ configServer()
         ) {
             binding?.editSide?.setText("نوع اکانت ثبت نشده است")
         }
-        DynamicToast.make(this@AccountActivity, "اطلاعات با موفقیت دریافت شد").show()
+        if (binding?.editSide?.text.toString().trim() == "admin"
+        ) {
+            binding?.editSide?.setText("کارمند")
+        } else {
+            binding?.editSide?.setText("دانشجو")
+        }
+        binding?.profileAvater?.let {
+            Glide.with(applicationContext)
+                .load(sharedPref.findProfilePicture().toString())
+                .circleCrop()
+                .into(it)
+        }
     }
-
     private fun dialog() {
         dialogBottomNavigation(this@AccountActivity, R.layout.layout_dialog_camera_gallery).apply {
             findViewById<CardView>(R.id.btn_camera).apply {
                 this?.setOnClickListener {
-                    intentBase(this@AccountActivity, Camera::class.java)
+                    //         intentBase(this@AccountActivity, Camera::class.java)
+                    camera()
                     dismiss()
                 }
             }
@@ -135,6 +144,11 @@ configServer()
                 }
             }
         }
+    }
+
+    private fun camera() {
+        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        resultCamera.launch(intent)
     }
 
     private fun gallery() {
@@ -150,15 +164,23 @@ configServer()
         }
     }
 
+    private fun uploadFile(file: MultipartBody.Part) {
+        try {
+            viewModel.fetchPhotoUpdate(file)
+        } catch (e: IOException) {
+            Log.e("ahmadreza", "ERR: $e")
+        }
+    }
+
     companion object {
-        private val IMAGE_CHOOSE = 1000;
-        private val PERMISSION_CODE = 1001;
+        private val PERMISSION_CODE = 1001
     }
 
     private fun chooseImageGallery() {
         val intent = Intent(Intent.ACTION_PICK)
         intent.type = "image/*"
         resultLauncher.launch(intent)
+
     }
 
     override fun onRequestPermissionsResult(
@@ -180,22 +202,20 @@ configServer()
         }
     }
 
-
-    var resultLauncher =
+    private var resultCamera =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
-                // There are no request codes
-                val data: Intent? = result.data
-//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-//                    Glide.with(this@AccountActivity)
-//                        .load(dataDir.absoluteFile)
-//                        .into(binding!!.profileAvater)
-//                }
-
+//                val bitmap: Bitmap = result.data?.extras?.get("data") as Bitmap
+//                binding?.profileAvater?.setImageBitmap(bitmap)
+                result.data?.data?.let { uploadFile(uploadFileImageToServer(it)) }
             }
         }
-
-
+    private var resultLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.data?.let { uploadFile(uploadFileImageToServer(it)) }
+            }
+        }
     private fun findInformationAccountServer() {
         viewModel.findInfoAccount()
         viewModel.response.observe(this) { response ->
@@ -211,9 +231,13 @@ configServer()
                         user_type = response.data?.user_type.toString(),
                         field_study = response.data?.field_study.toString(),
                         national_number = response.data?.national_number.toString(),
-                        profile_picture = response.data?.profile_picture.toString()
+                        profile_picture = "http://185.231.59.187:8000" + response.data?.profile_picture.toString()
                     )
                     initFVBInfo(response)
+                    if (serverBoolean == true) {
+                        DynamicToast.makeSuccess(this@AccountActivity,
+                            "اطلاعات با موفقیت دریافت شد").show()
+                    }
                 }
                 is NetworkResult.Error -> {
                     DynamicToast.makeError(
@@ -231,16 +255,33 @@ configServer()
             }
         }
     }
-
-
     private fun configServer() {
         lifecycleScope.launch {
-            viewModel.fetchUpdateInfo(UInfoAccountModel(
-                first_name = binding?.editName?.text.toString()
-                .trim(),
-                last_name = binding?.editLastName?.text.toString().trim(),
-                phone_number = binding?.editNumberPhone?.text.toString().trim().toLong()
-            ))
+            if (viewModel.fetchUpdateInfo(UInfoAccountModel(
+                    first_name = binding?.editName?.text.toString()
+                        .trim(),
+                    last_name = binding?.editLastName?.text.toString().trim(),
+                    phone_number = binding?.editNumberPhone?.text.toString().trim().toLong()
+                )).isSuccessful
+            ) {
+                serverBoolean = false
+                binding?.btnEditInformation?.loadingSuccessful()
+                binding?.btnEditInformation?.cancelLoading()
+                findInformationAccountServer()
+                DynamicToast.makeSuccess(this@AccountActivity, "با موفقیت تغییرات اعمال شد")
+                    .show()
+                boolean = false
+                binding?.btnEditInformation?.visibility = View.GONE
+                binding?.editName?.isEnabled = false
+                binding?.editLastName?.isEnabled = false
+                binding?.editNumberPhone?.isEnabled = false
+                binding?.editEmail?.isEnabled = false
+            } else {
+                DynamicToast.makeError(this@AccountActivity,
+                    " متاسفانه مشکلی پیش آمده")
+                    .show()
+                binding?.btnEditInformation?.loadingFailed()
+            }
         }
     }
 }

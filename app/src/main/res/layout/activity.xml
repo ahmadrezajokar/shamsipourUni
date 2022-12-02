@@ -84,14 +84,14 @@
                             app:navGraph="@navigation/nav_graph" />
 
 
-            <me.ibrahimsn.lib.SmoothBottomBar
-                android:id="@+id/bottomBar"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="0.1"
-                app:backgroundColor="@color/blue"
-                app:iconTint="@color/whiteandblack"
-                app:menu="@menu/item_bottom_bar" />
+<!--            <me.ibrahimsn.lib.SmoothBottomBar-->
+<!--                android:id="@+id/bottomBar"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="0dp"-->
+<!--                android:layout_weight="0.1"-->
+<!--                app:backgroundColor="@color/blue"-->
+<!--                app:iconTint="@color/whiteandblack"-->
+<!--                app:menu="@menu/item_bottom_bar" />-->
         </LinearLayout>
 
         <com.google.android.material.navigation.NavigationView

@@ -20,10 +20,17 @@ import dagger.hilt.android.AndroidEntryPoint
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityCameraBinding
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import kotlin.math.log
 
 typealias LumaListener = (luma: Double) -> Unit
 
@@ -150,14 +157,28 @@ class Camera  : ActivityBase<ActivityCameraBinding>(R.layout.activity_camera) {
 
                 override fun
                         onImageSaved(output: ImageCapture.OutputFileResults) {
-                    val msg = "Photo capture succeeded: $layoutRes"
-                       Toast.makeText(baseContext, msg, Toast.LENGTH_SHORT).show()
-                    Log.d(TAG, msg)
+                    val fileDir = applicationContext.filesDir
+                    val file = File(fileDir, "image.png")
+
+                    val inputStream = output.savedUri?.let { contentResolver.openInputStream(it) }
+                    val outputStream = FileOutputStream(file)
+                    inputStream!!.copyTo(outputStream)
+
+                    val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
+                    val part =
+                        MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
+                    uploadFile(part)
                 }
             }
         )
     }
-
+    private fun uploadFile(file: MultipartBody.Part) {
+        try {
+            viewModel.fetchPhotoUpdate(file)
+        } catch (e: IOException) {
+            Log.e("ahmadreza", "ERR: $e")
+        }
+    }
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
         ContextCompat.checkSelfPermission(
             baseContext, it) == PackageManager.PERMISSION_GRANTED
@@ -174,8 +195,7 @@ class Camera  : ActivityBase<ActivityCameraBinding>(R.layout.activity_camera) {
         private const val REQUEST_CODE_PERMISSIONS = 10
         private val REQUIRED_PERMISSIONS =
             mutableListOf(
-                android.Manifest.permission.CAMERA,
-                android.Manifest.permission.RECORD_AUDIO
+                android.Manifest.permission.CAMERA
             ).apply {
                 if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
                     add(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)

@@ -42,19 +42,19 @@ class GroupingFragment() : FragmentBase<FragmentGroupingBinding>(FragmentGroupin
                 viewBinding.root.setOnClickListener {
                     when (eachItem.name) {
                         "حوزه ریاست" -> {
-                            val intent = Intent(context, PageActivity::class.java)
-                            intent.putExtra("text_toollbar", eachItem.name)
-                            startActivity(intent)
+//                            val intent = Intent(context, PageActivity::class.java)
+//                            intent.putExtra("text_toollbar", eachItem.name)
+//                            startActivity(intent)
                         }
                         "نهاد رهبری" -> {
-                            val intent = Intent(context, PageActivity::class.java)
-                            intent.putExtra("text_toollbar", eachItem.name)
-                            startActivity(intent)
+//                            val intent = Intent(context, PageActivity::class.java)
+//                            intent.putExtra("text_toollbar", eachItem.name)
+//                            startActivity(intent)
                         }
                         "معاونت ها" -> {
-                            val intent = Intent(context, PageActivity::class.java)
-                            intent.putExtra("text_toollbar", eachItem.name)
-                            startActivity(intent)
+//                            val intent = Intent(context, PageActivity::class.java)
+//                            intent.putExtra("text_toollbar", eachItem.name)
+//                            startActivity(intent)
                         }
                         "هیئت علمی" -> {
 //                            val intent = Intent(context, LearnActivity::class.java)
