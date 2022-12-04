@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import android.util.Log
@@ -12,6 +13,8 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.cardview.widget.CardView
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.pranavpandey.android.dynamic.toasts.DynamicToast
@@ -21,11 +24,14 @@ import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityAccountBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.InfoAccountModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.UInfoAccountModel
+import jokar.ahmadreza.shahidshamsiporuniversity.network.DataUrl
 import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
-import java.io.IOException
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.*
 
 
 @AndroidEntryPoint
@@ -33,38 +39,75 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_a
 
     var boolean = false
     var serverBoolean = true
+    override fun activityB(): Activity = this@AccountActivity
     override fun init() {
-        lifecycleScope.launch {
-            DynamicToast.make(this@AccountActivity, "در حال دریافت اطلاعات...").show()
-            delay(1000)
-            findInformationAccountServer()
+        initConfigText()
+    }
+
+    private fun initConfigText() {
+        binding?.apply {
+            txtToolbarEdit.text = "حساب کاربری"
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        updateInfo()
+    }
+
+    private fun updateInfo() {
+        lifecycleScope.launch {
+            if (serverBoolean == true){
+                DynamicToast.make(this@AccountActivity, "در حال دریافت اطلاعات...").show()
+            }
+            delay(1000)
+            if (binding?.editName?.text.toString().isEmpty() &&
+                binding?.editLastName?.text.toString().isEmpty() &&
+                binding?.editNumberPhone?.text.toString().isEmpty() &&
+                binding?.editNationalNumber?.text.toString().isEmpty() &&
+                binding?.editTypeFiled?.text.toString().isEmpty() &&
+                binding?.editCodeStudent?.text.toString().isEmpty() &&
+                binding?.editEmail?.text.toString().isEmpty()
+            ) {
+                findInformationAccountServer()
+            }
+        }
+    }
+
     override fun event() {
         binding?.apply {
             btnEditInformation.setOnClickListener {
                 configServer()
             }
             edit.setOnClickListener {
-                DynamicToast.makeSuccess(this@AccountActivity, "در حالت ویرایش هستید").show()
-                boolean = true
-                binding?.btnEditInformation?.visibility = View.VISIBLE
-                binding?.editName?.isEnabled = true
-                binding?.editLastName?.isEnabled = true
-                binding?.editNumberPhone?.isEnabled = true
-                binding?.editEmail?.isEnabled = true
+                fetchEditAccount()
             }
             profileAvater.setOnClickListener {
-                if (boolean == true) {
-                    dialog()
-                } else {
-                    DynamicToast.makeWarning(this@AccountActivity, "شما باید دکمه ویرایش را بزنید")
-                        .show()
-                }
+                checkClickProfile()
             }
         }
     }
-    override fun activityB(): Activity = this@AccountActivity
+
+    private fun checkClickProfile() {
+        if (boolean == true) {
+            dialog()
+        } else {
+            DynamicToast.makeWarning(this@AccountActivity, "شما باید دکمه ویرایش را بزنید")
+                .show()
+        }
+    }
+
+    private fun fetchEditAccount() {
+        DynamicToast.makeSuccess(this@AccountActivity, "در حالت ویرایش هستید").show()
+        boolean = true
+        binding?.btnEditInformation?.visibility = View.VISIBLE
+        binding?.editName?.isEnabled = true
+        binding?.editLastName?.isEnabled = true
+        binding?.editNumberPhone?.isEnabled = true
+        binding?.editEmail?.isEnabled = true
+        binding?.txtToolbarEdit?.text = "ویرایش حساب کاربری"
+    }
+
     private fun initFVBInfo(response: NetworkResult.Success<InfoAccountModel>) {
         binding?.editName?.setText(response.data?.first_name.toString())
         binding?.editLastName?.setText(response.data?.last_name.toString())
@@ -73,7 +116,16 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_a
         binding?.editTypeFiled?.setText(response.data?.field_study)
         binding?.editCodeStudent?.setText(response.data?.username.toString())
         binding?.editEmail?.setText(response.data?.email.toString())
+        binding?.profileAvater?.let {
+            Glide.with(applicationContext)
+                .load(sharedPref.findProfilePicture().toString())
+                .circleCrop()
+                .into(it)
+            checkEmplyEditText()
+        }
+    }
 
+    private fun checkEmplyEditText() {
 
         if (binding?.editName?.text.toString()
                 .isEmpty() or (binding?.editName?.text.toString() == "null")
@@ -121,18 +173,12 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_a
         } else {
             binding?.editSide?.setText("دانشجو")
         }
-        binding?.profileAvater?.let {
-            Glide.with(applicationContext)
-                .load(sharedPref.findProfilePicture().toString())
-                .circleCrop()
-                .into(it)
-        }
     }
+
     private fun dialog() {
         dialogBottomNavigation(this@AccountActivity, R.layout.layout_dialog_camera_gallery).apply {
             findViewById<CardView>(R.id.btn_camera).apply {
                 this?.setOnClickListener {
-                    //         intentBase(this@AccountActivity, Camera::class.java)
                     camera()
                     dismiss()
                 }
@@ -145,10 +191,14 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_a
             }
         }
     }
-
     private fun camera() {
-        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-        resultCamera.launch(intent)
+        if (allPermissionsGranted()) {
+            val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+            resultCamera.launch(intent)
+        } else {
+            ActivityCompat.requestPermissions(
+                this, Camera.REQUIRED_PERMISSIONS, Camera.REQUEST_CODE_PERMISSIONS)
+        }
     }
 
     private fun gallery() {
@@ -167,6 +217,8 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_a
     private fun uploadFile(file: MultipartBody.Part) {
         try {
             viewModel.fetchPhotoUpdate(file)
+            serverBoolean = false
+            findInformationAccountServer()
         } catch (e: IOException) {
             Log.e("ahmadreza", "ERR: $e")
         }
@@ -205,34 +257,72 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_a
     private var resultCamera =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
-//                val bitmap: Bitmap = result.data?.extras?.get("data") as Bitmap
-//                binding?.profileAvater?.setImageBitmap(bitmap)
-                result.data?.data?.let { uploadFile(uploadFileImageToServer(it)) }
+                val bitmap: Bitmap = result.data?.extras?.get("data") as Bitmap
+                binding?.profileAvater?.setImageBitmap(bitmap)
+                uploadCameraPictureServer(bitmap)
             }
         }
+
+    private fun uploadCameraPictureServer(bitmap: Bitmap) {
+        //create a file to write bitmap data
+        val fileDir = applicationContext.filesDir
+        val file = File(fileDir, "image.png")
+        //Convert bitmap to byte array
+        val bos: ByteArrayOutputStream = ByteArrayOutputStream()
+        bitmap.compress(Bitmap.CompressFormat.PNG, 0 /*ignored for PNG*/, bos);
+        val bitmapData: ByteArray = bos.toByteArray()
+
+//write the bytes in file
+        var fos: FileOutputStream? = null
+        try {
+            fos = FileOutputStream(file)
+        } catch (e: FileNotFoundException) {
+            e.printStackTrace();
+        }
+        try {
+            fos?.write(bitmapData);
+            fos?.flush();
+            fos?.close();
+        } catch (e: IOException) {
+            e.printStackTrace()
+        }
+        uploadCameraFile(file)
+    }
+
+    private fun uploadCameraFile(file: File) {
+        val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
+        val body: MultipartBody.Part =
+            MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
+        uploadFile(body)
+    }
+
     private var resultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
-                result.data?.data?.let { uploadFile(uploadFileImageToServer(it)) }
+                result.data?.data?.let {
+                    uploadFile(uploadFileImageToServer(it))
+                }
             }
         }
+
+    private fun uploadFileImageToServer(data: Uri): MultipartBody.Part {
+        val fileDir = applicationContext.filesDir
+        val file = File(fileDir, "image.png")
+        val inputStream = data.let { contentResolver.openInputStream(it) }
+        val outputStream = FileOutputStream(file)
+        inputStream!!.copyTo(outputStream)
+        val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
+        val part =
+            MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
+        return part
+    }
+
     private fun findInformationAccountServer() {
         viewModel.findInfoAccount()
         viewModel.response.observe(this) { response ->
             when (response) {
                 is NetworkResult.Success -> {
-                    sharedPref.saveInformationAccount(
-                        first_name = response.data?.first_name.toString(),
-                        last_name = response.data?.last_name.toString(),
-                        phone_number = response.data?.phone_number.toString(),
-                        last_login = response.data?.last_login.toString(),
-                        username = response.data?.username.toString(),
-                        email = response.data?.email.toString(),
-                        user_type = response.data?.user_type.toString(),
-                        field_study = response.data?.field_study.toString(),
-                        national_number = response.data?.national_number.toString(),
-                        profile_picture = "http://185.231.59.187:8000" + response.data?.profile_picture.toString()
-                    )
+                    saveServerDataInfoSharePre(response)
                     initFVBInfo(response)
                     if (serverBoolean == true) {
                         DynamicToast.makeSuccess(this@AccountActivity,
@@ -243,10 +333,6 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_a
                     DynamicToast.makeError(
                         this, " لطفا اینترنت خود را چک کنید"
                     ).show()
-                    Log.e(
-                        "ahmadreza",
-                        "getInformationAccountServer: " + response.message.toString()
-                    )
                 }
                 is NetworkResult.Loading -> {
                     DynamicToast.make(this, "Please Wait").show()
@@ -283,5 +369,25 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(R.layout.activity_a
                 binding?.btnEditInformation?.loadingFailed()
             }
         }
+    }
+
+    private fun saveServerDataInfoSharePre(response: NetworkResult.Success<InfoAccountModel>) {
+        sharedPref.saveInformationAccount(
+            first_name = response.data?.first_name.toString(),
+            last_name = response.data?.last_name.toString(),
+            phone_number = response.data?.phone_number.toString(),
+            last_login = response.data?.last_login.toString(),
+            username = response.data?.username.toString(),
+            email = response.data?.email.toString(),
+            user_type = response.data?.user_type.toString(),
+            field_study = response.data?.field_study.toString(),
+            national_number = response.data?.national_number.toString(),
+            profile_picture = DataUrl.Base_photo + response.data?.profile_picture.toString()
+        )
+    }
+
+    private fun allPermissionsGranted() = Camera.REQUIRED_PERMISSIONS.all {
+        ContextCompat.checkSelfPermission(
+            baseContext, it) == PackageManager.PERMISSION_GRANTED
     }
 }

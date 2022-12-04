@@ -200,16 +200,6 @@ abstract class ActivityBase<VB : ViewBinding>(
         }
     }
 
-    fun uploadFileImageToServer(url: Uri): MultipartBody.Part {
-        val fileDir = applicationContext.filesDir
-        val file = File(fileDir, "image.png")
-        val inputStream = url.let { contentResolver.openInputStream(it) }
-        val outputStream = FileOutputStream(file)
-        inputStream!!.copyTo(outputStream)
-        val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
-        val part =
-            MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
-        return part
-    }
+
 
 }

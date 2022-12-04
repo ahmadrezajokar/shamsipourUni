@@ -14,8 +14,6 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
     var boolean = false
     override fun init() {
         binding?.txtUserName?.text = sharedPref.findUserName()
-        initNavigation()
-//        setupNavFragment(binding?.bottomBar)
     }
 
     override fun event() {
@@ -47,7 +45,7 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
         }
         binding?.profileAvater?.let {
             Glide.with(applicationContext)
-                .load(sharedPref.findProfilePicture().toString())
+                .load(sharedPref.findProfilePicture())
                 .centerCrop()
                 .into(it)
         }
@@ -60,10 +58,8 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
         list.add(ModelNavigation("خروج از حساب کاربری", R.drawable.logout))
         initRecycleViewNavigationMenu(binding?.recycleView, list)
     }
-
     override fun onResume() {
         super.onResume()
         initNavigation()
     }
-
 }

@@ -192,8 +192,8 @@ class Camera  : ActivityBase<ActivityCameraBinding>(R.layout.activity_camera) {
     companion object {
         private const val TAG = "CameraXApp"
         private const val FILENAME_FORMAT = "yyyy-MM-dd-HH-mm-ss-SSS"
-        private const val REQUEST_CODE_PERMISSIONS = 10
-        private val REQUIRED_PERMISSIONS =
+        const val REQUEST_CODE_PERMISSIONS = 10
+        val REQUIRED_PERMISSIONS =
             mutableListOf(
                 android.Manifest.permission.CAMERA
             ).apply {

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
+import com.bumptech.glide.Glide
 import com.dx.dxloadingbutton.lib.LoadingButton
 import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
@@ -31,7 +32,7 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
                 drawerLayoutOpenDrawer(drawerlayout)
             }
             imgNotif.setOnClickListener {
-                intentBase(this@PageActivity, MessageActivity::class.java)
+        //        intentBase(this@PageActivity, MessageActivity::class.java)
             }
         }
     }
@@ -141,26 +142,13 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
         val list = ArrayList<Grouping>()
         when (_intent?.getStringExtra("text_toollbar")) {
             "حوزه ریاست" -> {
-                list.add(Grouping("ریاست دانشکده", R.drawable.boss))
-                list.add(Grouping("دفتر ریاست و روابط عمومی", R.drawable.university))
-                list.add(Grouping("حراست", R.drawable.university))
-                list.add(Grouping("امور حقوقی و پاسخگویی به شکایات", R.drawable.university))
-                list.add(Grouping("درباره دانشکده و روسای پیشین", R.drawable.university))
+
             }
             "نهاد رهبری" -> {
-                list.add(Grouping("معرفی نهاد", R.drawable.boss))
-                list.add(Grouping("اخبار نهاد", R.drawable.university))
-                list.add(Grouping("مرکز آموزش مجازی دانشگاهیان", R.drawable.university))
-                list.add(Grouping("ازدواج دانشجویی", R.drawable.university))
-                list.add(Grouping("عمره و عتبات دانشگاهیان", R.drawable.university))
-                list.add(Grouping("پرسمان", R.drawable.university))
-                list.add(Grouping("حوزه علوم اسلامی دانشگاهیان", R.drawable.university))
+
             }
             "معاونت ها" -> {
-                list.add(Grouping("اداری و مالی", R.drawable.boss))
-                list.add(Grouping("آموزشی", R.drawable.university))
-                list.add(Grouping("پژوهش و فناوری", R.drawable.university))
-                list.add(Grouping("فرهنگی و دانشجویی", R.drawable.university))
+
             }
             "گروه های آموزشی" -> {
                 list.add(Grouping("گروه کامپیوتر", R.drawable.university))
@@ -169,12 +157,10 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
                 list.add(Grouping("گروه علوم پایه و عمومی", R.drawable.university))
             }
             "اعضای هیئت علمی" -> {
-//                list.add(Grouping("فارغ التحصیلات", R.drawable.boss))
-//                list.add(Grouping("معافیت تحصیلی", R.drawable.university))
+
             }
             "خدمات الکترونیک" -> {
-//                list.add(Grouping("فارغ التحصیلات", R.drawable.boss))
-//                list.add(Grouping("معافیت تحصیلی", R.drawable.university))
+
             }
         }
         return list
@@ -194,6 +180,12 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
             binding?.txtNumberPhone?.text = "شماره همراه ثبت نشده است"
         } else {
             binding?.txtNumberPhone?.text = sharedPref.findPhoneNumber().toString()
+        }
+        binding?.profileAvater?.let {
+            Glide.with(applicationContext)
+                .load(sharedPref.findProfilePicture().toString())
+                .centerCrop()
+                .into(it)
         }
         val list = ArrayList<ModelNavigation>()
         list.add(ModelNavigation("ویرایش حساب کاربری", R.drawable.edit_profile))

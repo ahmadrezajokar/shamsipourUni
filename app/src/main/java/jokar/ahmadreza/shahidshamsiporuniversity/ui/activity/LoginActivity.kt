@@ -10,6 +10,7 @@ import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityLoginBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.LoginModel
+import jokar.ahmadreza.shahidshamsiporuniversity.network.DataUrl
 import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -83,7 +84,7 @@ class LoginActivity : ActivityBase<ActivityLoginBinding>(R.layout.activity_login
                         user_type= response.data?.user_type.toString(),
                         field_study = response.data?.field_study.toString(),
                         national_number = response.data?.national_number.toString(),
-                        profile_picture= response.data?.profile_picture.toString()
+                        profile_picture= DataUrl.Base_photo + response.data?.profile_picture.toString()
                     )
                     lifecycleScope.launch {
                         val intent = Intent(
