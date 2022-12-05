@@ -113,7 +113,9 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
 
                         }
                         "گروه برق و الکترونیک" -> {
-
+                            val intrnt = Intent(this@PageActivity,NoBatActivity::class.java)
+                            intrnt.putExtra("name_group",eachItem.name)
+                            startActivity(intrnt)
                         }
                         "گروه علوم پایه و عمومی" -> {
 

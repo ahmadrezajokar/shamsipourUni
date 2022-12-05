@@ -133,7 +133,11 @@ dependencies {
     implementation "androidx.camera:camera-view:${camerax_version}"
     //noinspection GradleDependency
     implementation "androidx.camera:camera-extensions:${camerax_version}"
+
+    implementation 'com.github.aliab:Persian-Date-Picker-Dialog:1.8.0'
+    implementation 'com.github.Sztorm:TimePicker:1.2.1'
 }
+
 kapt {
     correctErrorTypes = true
 }

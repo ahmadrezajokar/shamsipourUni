@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textDirection="rtl"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:layout_marginBottom="@dimen/_10sdp"
+    >
+
+    <com.sztorm.timepicker.TimePicker
+        android:id="@+id/picker"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:is24Hour="true"
+        app:isTrackTouchable="true"
+        app:pointerColor="@color/blue"
+        app:pointerRadius="25dp"
+        app:textColor="@color/blue"
+        app:trackColor="@color/black"
+        app:trackSize="40dp"
+        tools:layout_editor_absoluteX="-32dp"
+        tools:layout_editor_absoluteY="-175dp"
+        android:layout_marginBottom="@dimen/_50sdp"
+        />
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginStart="@dimen/_10sdp"
+    android:layout_marginEnd="@dimen/_10sdp"
+    android:layout_gravity="bottom"
+    android:gravity="center"
+    android:layout_marginTop="@dimen/_10sdp"
+    >
+    <com.dx.dxloadingbutton.lib.LoadingButton
+        android:id="@+id/btn_suc"
+        android:layout_width="@dimen/_130sdp"
+        android:layout_height="@dimen/_50sdp"
+        app:lb_btnColor="@color/blue"
+        app:lb_btnText="تایید"
+        android:layout_weight="0.0"
+        app:lb_cornerRadius="@dimen/_30sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:lb_textColor="@color/iconcolor" />
+    <com.dx.dxloadingbutton.lib.LoadingButton
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_130sdp"
+        android:layout_height="@dimen/_50sdp"
+        app:lb_btnColor="@color/blue"
+        app:lb_btnText="بیخیال"
+        android:layout_weight="0.0"
+        app:lb_cornerRadius="@dimen/_30sdp"
+        app:lb_textColor="@color/iconcolor" />
+</LinearLayout>
+</FrameLayout>

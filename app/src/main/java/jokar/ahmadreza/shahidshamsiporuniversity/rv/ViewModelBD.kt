@@ -4,10 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import jokar.ahmadreza.shahidshamsiporuniversity.model.ChangePasswordModel
-import jokar.ahmadreza.shahidshamsiporuniversity.model.InfoAccountModel
-import jokar.ahmadreza.shahidshamsiporuniversity.model.LoginModel
-import jokar.ahmadreza.shahidshamsiporuniversity.model.UInfoAccountModel
+import jokar.ahmadreza.shahidshamsiporuniversity.model.*
 import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -22,6 +19,9 @@ class ViewModelBD @Inject constructor
 ) : ViewModel() {
 
     suspend fun findALLDataLogin(loginModel: LoginModel) = repositoryBD.fetchLogin(loginModel)
+
+
+    suspend fun fetchNoBat(noBatModel: NoBatModel) = repositoryBD.fetchNoBat(noBatModel)
 
     suspend fun fetchUpdateInfo(uInfoAccountModel: UInfoAccountModel) =
         repositoryBD.fetchUpdateInfo(uInfoAccountModel)

@@ -40,4 +40,6 @@
     <string name="stop_capture">Stop Capture</string>
     <string name="Camera">دوربین</string>
     <string name="gallery">گالری</string>
+    <string name="title_no_bat">موضوع نوبت آموزشی</string>
+    <string name="no_bat">نوبت گرفتن</string>
 </resources>

@@ -3,166 +3,145 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.drawerlayout.widget.DrawerLayout
+    <LinearLayout
         android:id="@+id/drawerlayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layoutDirection="rtl"
         android:textDirection="rtl"
-        tools:openDrawer="start">
+        android:background="@color/blue"
+        android:orientation="vertical">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/txt_no_bat_learning"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:gravity="center"
+            android:text="نوبت آموزشی"
+            android:layout_gravity="top"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:textColor="@color/iconcolor"
+            android:textSize="@dimen/_15sdp" />
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_50sdp"
-                android:layoutDirection="rtl"
-                android:textDirection="rtl">
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/crd_toolbar"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    app:cardElevation="@dimen/_50sdp">
-
-                    <LinearLayout
-                        android:id="@+id/toollbar"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@color/blue"
-                        android:gravity="center"
-                        android:orientation="horizontal"
-                        android:padding="@dimen/_3sdp">
-
-                        <ImageView
-                            android:id="@+id/img_menu"
-                            android:layout_width="@dimen/_25sdp"
-                            android:layout_height="@dimen/_25sdp"
-                            android:layout_marginStart="@dimen/_5sdp"
-                            android:layout_marginTop="@dimen/_5sdp"
-                            android:layout_marginEnd="@dimen/_5sdp"
-                            android:layout_marginBottom="@dimen/_5sdp"
-                            android:gravity="center"
-                            android:src="@drawable/menu" />
-
-                        <TextView
-                            android:id="@+id/txt_toollbar"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:text="@string/change_password"
-                            android:textAllCaps="true"
-                            android:textSize="@dimen/_13sdp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/img_notif"
-                            android:layout_width="@dimen/_25sdp"
-                            android:layout_height="@dimen/_25sdp"
-                            android:layout_marginStart="@dimen/_5sdp"
-                            android:layout_marginTop="@dimen/_5sdp"
-                            android:layout_marginEnd="@dimen/_5sdp"
-                            android:layout_marginBottom="@dimen/_5sdp"
-                            android:gravity="center"
-                            android:src="@drawable/notification" />
-
-
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/recycle_view"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="@dimen/_10sdp">
-
-            </RelativeLayout>
-        </LinearLayout>
-
-        <com.google.android.material.navigation.NavigationView
-            android:id="@+id/navigation_view"
+        <androidx.cardview.widget.CardView
+            android:id="@+id/crd_title"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="start"
-            android:background="@color/blue"
-            android:visibility="gone"
-            app:elevation="@dimen/_40sdp"
-            app:itemRippleColor="@color/blue">
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_30sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:cardElevation="@dimen/_30sdp">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/blue"
-                android:layoutDirection="rtl"
-                android:orientation="horizontal"
-                android:textDirection="rtl">
+                android:layout_height="match_parent"
+                android:background="@drawable/cover_edit_text">
 
-                <RelativeLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
-
-                    <xyz.schwaab.avvylib.AvatarView
-                        android:id="@+id/profile_avater"
-                        android:layout_width="@dimen/_70sdp"
-                        android:layout_height="@dimen/_70sdp"
-                        android:layout_marginStart="@dimen/_10sdp"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        android:layout_marginBottom="@dimen/_5sdp"
-                        app:avvy_badge_position="BOTTOM_RIGHT"
-                        app:avvy_badge_radius="@dimen/_15sdp"
-                        app:avvy_badge_stroke_color="@color/white"
-                        app:avvy_badge_stroke_width="@dimen/_3sdp"
-                        app:avvy_border_color="@color/white"
-                        app:avvy_border_color_end="@color/white"
-                        app:avvy_border_highlight_color="#ff5900"
-                        app:avvy_border_highlight_color_end="@color/white"
-                        app:avvy_border_thickness="@dimen/_5sdp"
-                        app:avvy_border_thickness_highlight="@dimen/_4sdp"
-                        app:avvy_distance_to_border="@dimen/_5sdp"
-                        app:avvy_loading_arches="5"
-                        app:avvy_loading_arches_degree_area="90" />
-
-                    <TextView
-                        android:id="@+id/txt_name_account"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/profile_avater"
-                        android:layout_marginStart="@dimen/_10sdp"
-                        android:text="احمدرضا جوکار حصاری"
-                        android:textSize="@dimen/_12sdp" />
-
-                    <TextView
-                        android:id="@+id/txt_number_phone"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/txt_name_account"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="@dimen/_10sdp"
-                        android:layout_marginTop="@dimen/_5sdp"
-                        android:layout_marginBottom="@dimen/_10sdp"
-                        android:text="09382322091"
-                        android:textSize="@dimen/_12sdp" />
-
-                    <View
-                        android:id="@+id/view"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_1sdp"
-                        android:layout_below="@id/txt_number_phone"
-                        android:background="@color/white" />
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recycle_view_navi"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/view"
-                        android:layout_margin="@dimen/_5sdp" />
-                </RelativeLayout>
+                <EditText
+                    android:id="@+id/edit_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:autofillHints="name"
+                    android:background="@android:color/transparent"
+                    android:hint="@string/title_no_bat"
+                    android:inputType="text"
+                    android:padding="@dimen/_12sdp"
+                    android:textColorHint="@color/whiteandblack"
+                    android:textCursorDrawable="@color/cardview_dark_background" />
             </LinearLayout>
-        </com.google.android.material.navigation.NavigationView>
-    </androidx.drawerlayout.widget.DrawerLayout>
+        </androidx.cardview.widget.CardView>
+
+        <ImageView
+            android:id="@+id/img_calendar"
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="@dimen/_60sdp"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:src="@drawable/calendar" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/crd_data_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_30sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:cardElevation="@dimen/_30sdp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/cover_edit_text">
+
+                <EditText
+                    android:id="@+id/edit_data_time"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:autofillHints="name"
+                    android:enabled="false"
+                    android:background="@android:color/transparent"
+                    android:hint="روز نوبت آموزشی "
+                    android:inputType="text"
+                    android:padding="@dimen/_12sdp"
+                    android:textColorHint="@color/whiteandblack"
+                    android:textCursorDrawable="@color/cardview_dark_background" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <ImageView
+            android:id="@+id/img_time"
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="@dimen/_60sdp"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:src="@drawable/clock" />
+        <androidx.cardview.widget.CardView
+            android:id="@+id/crd_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_30sdp"
+            app:cardCornerRadius="@dimen/_30sdp"
+            app:cardElevation="@dimen/_30sdp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/cover_edit_text">
+
+                <EditText
+                    android:id="@+id/edit_time"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:autofillHints="name"
+                    android:enabled="false"
+                    android:background="@android:color/transparent"
+                    android:hint="ساعت نوبت آموزشی "
+                    android:inputType="text"
+                    android:padding="@dimen/_12sdp"
+                    android:textColorHint="@color/whiteandblack"
+                    android:textCursorDrawable="@color/cardview_dark_background" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <com.dx.dxloadingbutton.lib.LoadingButton
+            android:id="@+id/btn_no_bat"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_50sdp"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:layout_marginEnd="@dimen/_30sdp"
+            app:lb_btnColor="@color/white"
+            app:lb_btnText="@string/no_bat"
+            app:lb_cornerRadius="@dimen/_30sdp"
+            app:lb_textColor="@color/blue" />
+    </LinearLayout>
 </layout>

@@ -16,6 +16,9 @@ interface Api {
     @PUT(DataUrl.infoAccount)
     suspend fun fetchUpdateInfo(@Body uInfoAccountModel: UInfoAccountModel?): Response<UInfoAccountModel>
 
+    @POST(DataUrl.noBat)
+    suspend fun fetchNoBat(@Body noBatModel: NoBatModel ): Response<NoBatModel>
+
     @GET(DataUrl.infoAccount)
     suspend fun findInfoAccount(): Response<InfoAccountModel>
 

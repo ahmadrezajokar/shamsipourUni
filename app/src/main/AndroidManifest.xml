@@ -39,6 +39,10 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".ui.activity.NoBatActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
             android:name=".ui.activity.ChangePasswordActivity"
             android:exported="false"
             android:screenOrientation="portrait" />

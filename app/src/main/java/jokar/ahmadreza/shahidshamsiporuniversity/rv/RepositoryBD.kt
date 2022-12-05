@@ -19,6 +19,8 @@ class RepositoryBD @Inject constructor(
 
     suspend fun fetchLogin(loginModel: LoginModel) = remoteData.findCheckLogin(loginModel)
 
+    suspend fun fetchNoBat(noBatModel: NoBatModel) = remoteData.fetchNoBat(noBatModel)
+
     suspend fun fetchUpdateInfo(uInfoAccountModel: UInfoAccountModel) =
         remoteData.fetchUpdateInfo(uInfoAccountModel)
 
