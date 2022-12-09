@@ -15,13 +15,16 @@ import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class SplashActivity : ActivityBase<ActivitySplashBinding>(R.layout.activity_splash) {
+
+    override fun activityB(): android.app.Activity = this@SplashActivity
+
     override fun init() {
         initStartLoading()
         initNextLayout()
     }
 
     private fun initStartLoading() {
-        lifecycleScope.launch(Dispatchers.Main) {
+        lifecycleScope.launch {
             binding?.btnTryAgainInternet?.startLoading()
             delay(500)
             binding?.btnTryAgainInternet?.visibility = View.VISIBLE
@@ -38,7 +41,7 @@ class SplashActivity : ActivityBase<ActivitySplashBinding>(R.layout.activity_spl
     }
 
     private fun initNextLayout() {
-        lifecycleScope.launch(Dispatchers.Main) {
+        lifecycleScope.launch {
             delay(2000)
             if (!isNetworkConnected()) {
                 binding?.btnTryAgainInternet?.loadingFailed()
@@ -60,7 +63,4 @@ class SplashActivity : ActivityBase<ActivitySplashBinding>(R.layout.activity_spl
             }
         }
     }
-
-    override fun activityB(): android.app.Activity = this@SplashActivity
-
 }

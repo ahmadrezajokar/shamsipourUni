@@ -87,15 +87,28 @@ class LoginActivity : ActivityBase<ActivityLoginBinding>(R.layout.activity_login
                         profile_picture= DataUrl.Base_photo + response.data?.profile_picture.toString()
                     )
                     lifecycleScope.launch {
-                        val intent = Intent(
-                            this@LoginActivity,
-                            jokar.ahmadreza.shahidshamsiporuniversity.ui.Activity::class.java
-                        )
-                        DynamicToast.makeSuccess(this@LoginActivity, "با موفقیت وارد شدین").show()
-                        binding?.btnLogin?.loadingSuccessful()
-                        delay(1500)
-                        startActivity(intent)
-                        finish()
+                        if (response.data?.user_type.toString() == "student") {
+                            val intent = Intent(
+                                this@LoginActivity,
+                                jokar.ahmadreza.shahidshamsiporuniversity.ui.Activity::class.java
+                            )
+                            DynamicToast.makeSuccess(this@LoginActivity, "با موفقیت وارد شدین")
+                                .show()
+                            binding?.btnLogin?.loadingSuccessful()
+                            delay(1500)
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            val intent = Intent(
+                                this@LoginActivity, TaskModerLearning::class.java
+                            )
+                            DynamicToast.makeSuccess(this@LoginActivity, "با موفقیت وارد شدین")
+                                .show()
+                            binding?.btnLogin?.loadingSuccessful()
+                            delay(1500)
+                            startActivity(intent)
+                            finish()
+                        }
                     }
                 }
                 is NetworkResult.Error -> {

@@ -1,17 +1,13 @@
 package jokar.ahmadreza.shahidshamsiporuniversity.baseui
 
-import android.Manifest
 import android.animation.ValueAnimator
 import android.animation.ValueAnimator.INFINITE
 import android.content.Context
-import android.content.pm.PackageManager
-import android.location.LocationManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Bundle
 import android.transition.TransitionInflater
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,10 +16,7 @@ import android.view.animation.BounceInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.widget.ArrayAdapter
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresPermission
 import androidx.appcompat.widget.AppCompatSpinner
-import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -32,14 +25,7 @@ import androidx.viewbinding.ViewBinding
 import com.aghajari.rlottie.AXrLottie
 import com.aghajari.rlottie.AXrLottieDrawable
 import com.aghajari.rlottie.AXrLottieImageView
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.tasks.CancellationTokenSource
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.journeyapps.barcodescanner.ScanContract
-import com.journeyapps.barcodescanner.ScanIntentResult
-import com.journeyapps.barcodescanner.ScanOptions
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.adapterbase.AdapterBase
 import kotlinx.coroutines.Dispatchers
@@ -150,78 +136,6 @@ abstract class FragmentBase<VB : ViewBinding>(private val inflate: Inflate<VB>) 
 
     }
 
-
-    fun isLocation(): Boolean {
-        val lm = requireContext().getSystemService(Context.LOCATION_SERVICE) as LocationManager
-        var gps_enabled = false
-        try {
-            gps_enabled = lm.isProviderEnabled(LocationManager.GPS_PROVIDER)
-        } catch (ex: Exception) {
-        }
-        return gps_enabled
-    }
-
-    fun requestPermissionLauncherLocation(
-        context: Context, onRequestReceived: (LatLng) -> Unit
-    ) {
-        try {
-            registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
-                if (isGranted) {
-                    statusCheck(context) {
-                        if (it) {
-                            configLocation(context, onReceived = { id ->
-                                onRequestReceived(LatLng(id.latitude, id.longitude))
-                            })
-
-                        }
-                    }
-                } else {
-                    Log.i("Permission: ", "Denied")
-                }
-            }.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-        } catch (e: Exception) {
-        }
-    }
-
-    private fun configLocation(context: Context, onReceived: (LatLng) -> Unit) {
-        val fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(context)
-        if (ActivityCompat.checkSelfPermission(
-                context, Manifest.permission.ACCESS_FINE_LOCATION
-            ) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(
-                context, Manifest.permission.ACCESS_COARSE_LOCATION
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            receiveLocation(fusedLocationProviderClient, onLocationReceived = {
-                onReceived(LatLng(it.latitude, it.longitude))
-            })
-        } else {
-            receiveLocation(fusedLocationProviderClient, onLocationReceived = {
-                onReceived(LatLng(it.latitude, it.longitude))
-            })
-        }
-    }
-
-    @RequiresPermission(allOf = [Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION])
-    fun receiveLocation(
-        fusedLocationProviderClient: FusedLocationProviderClient,
-        onLocationReceived: (LatLng) -> Unit
-    ) {
-        fusedLocationProviderClient.getCurrentLocation(100, CancellationTokenSource().token)
-            .addOnSuccessListener {
-                kotlin.runCatching {
-                    onLocationReceived(LatLng(it.latitude, it.longitude))
-                }
-            }
-    }
-    private fun statusCheck(context: Context, getLocationCheck: (Boolean) -> Unit) {
-        val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager?
-        if (!manager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            getLocationCheck(false)
-        } else {
-            getLocationCheck(true)
-        }
-    }
-
     fun onBackPressFragment(enabled: Boolean, handleOnBackPressed: () -> Unit) {
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner,
             object : OnBackPressedCallback(enabled) {
@@ -231,11 +145,6 @@ abstract class FragmentBase<VB : ViewBinding>(private val inflate: Inflate<VB>) 
             })
     }
 
-    fun onBackPress() {
-        activity?.onBackPressed()
-    }
-
-
     fun <T> spinnerAppCompatConfig(
         layoutSpinnerDropdownItem: Int,
         spinner: AppCompatSpinner, list: ArrayList<T>
@@ -244,16 +153,6 @@ abstract class FragmentBase<VB : ViewBinding>(private val inflate: Inflate<VB>) 
             ArrayAdapter(requireContext(), layoutSpinnerDropdownItem, list)
         spinner.adapter = arrayAdapter
     }
-
-
-    private fun barcodeLauncher(onResult: (result: ScanIntentResult?) -> Unit) {
-        registerForActivityResult(
-            ScanContract()
-        ) { result ->
-            onResult(result)
-        }.launch(ScanOptions())
-    }
-
     fun <T : Any> initiate(obj: T) = obj
 
 

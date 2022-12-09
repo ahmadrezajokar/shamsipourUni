@@ -6,7 +6,7 @@ plugins {
 }
 android {
     namespace 'jokar.ahmadreza.shahidshamsiporuniversity'
-    compileSdk 32
+    compileSdk 33
 
     buildFeatures {
         dataBinding true
@@ -15,7 +15,7 @@ android {
     defaultConfig {
         applicationId "jokar.ahmadreza.shahidshamsiporuniversity"
         minSdk 21
-        targetSdk 32
+        targetSdk 33
         versionCode 1
         versionName "1.0"
 
@@ -42,6 +42,7 @@ dependencies {
     //noinspection GradleCompatible
     implementation 'com.android.support:appcompat-v7:28.0.0'
     implementation 'com.android.support.constraint:constraint-layout:2.0.4'
+    implementation 'com.google.ar:core:1.30.0'
     testImplementation 'junit:junit:4.13.2'
     //noinspection GradleCompatible
     androidTestImplementation 'com.android.support.test:runner:1.0.2'
@@ -68,10 +69,10 @@ dependencies {
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1"
     implementation "androidx.lifecycle:lifecycle-livedata-ktx:2.5.1"
     // bt viewModels
-    implementation 'androidx.fragment:fragment-ktx:1.5.3'
+    implementation 'androidx.fragment:fragment-ktx:1.5.4'
     //Hilt for di
-    implementation 'com.google.dagger:hilt-android:2.44'
-    kapt 'com.google.dagger:hilt-android-compiler:2.44'
+    implementation 'com.google.dagger:hilt-android:2.44.2'
+    kapt 'com.google.dagger:hilt-android-compiler:2.44.2'
     // Moshi
     implementation 'com.squareup.moshi:moshi-kotlin:1.14.0'
     // Retrofit with Moshi Converter
@@ -82,9 +83,9 @@ dependencies {
     implementation "com.github.amir1376.kotlin-validator:android:0.0.1-beta.1"
     //core (jvm)
     implementation "com.github.amir1376.kotlin-validator:core:0.0.1-beta.1"
-    implementation 'androidx.fragment:fragment-ktx:1.5.3'
-    def nav_version = '2.5.2'
-    def fragment_version = '1.5.3'
+    implementation 'androidx.fragment:fragment-ktx:1.5.4'
+    def nav_version = '2.5.3'
+    def fragment_version = '1.5.4'
     //noinspection GradleDependency
     implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"
     //noinspection GradleDependency
@@ -99,25 +100,21 @@ dependencies {
     //noinspection GradleDependency
     implementation "androidx.navigation:navigation-dynamic-features-fragment:$nav_version"
     implementation "androidx.datastore:datastore-preferences:1.0.0"
-    //Play Services
-    implementation 'com.google.android.gms:play-services-gcm:17.0.0'
-    implementation 'com.google.android.gms:play-services-location:21.0.0'
-    //scanner
-    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     implementation 'io.github.aghajari:AXrLottie:1.4.0'
     implementation "xyz.schwaab:avvylib:1.2.0"
     //btn
     implementation 'com.github.StevenDXC:DxLoadingButton:2.4'
-    //gps
-    implementation 'com.google.android.gms:play-services-maps:18.1.0'
     implementation 'com.github.ibrahimsn98:SmoothBottomBar:1.7.9'
     //noinspection GradleCompatible
     implementation 'com.android.support:design:28.0.0'
     //noinspection GradleCompatible
     implementation 'com.android.support:support-v4:28.0.0'
-    implementation 'com.github.bumptech.glide:glide:4.12.0'
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.12.0'
+    implementation 'com.github.bumptech.glide:glide:4.14.2'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.14.2'
+    implementation 'com.github.aliab:Persian-Date-Picker-Dialog:1.8.0'
+    implementation 'com.github.Sztorm:TimePicker:1.2.1'
+    implementation  'me.aflak.libraries:ezcam:1.0'
 
     def camerax_version = "1.1.0-beta01"
     //noinspection GradleDependency
@@ -133,11 +130,7 @@ dependencies {
     implementation "androidx.camera:camera-view:${camerax_version}"
     //noinspection GradleDependency
     implementation "androidx.camera:camera-extensions:${camerax_version}"
-
-    implementation 'com.github.aliab:Persian-Date-Picker-Dialog:1.8.0'
-    implementation 'com.github.Sztorm:TimePicker:1.2.1'
 }
-
 kapt {
     correctErrorTypes = true
 }

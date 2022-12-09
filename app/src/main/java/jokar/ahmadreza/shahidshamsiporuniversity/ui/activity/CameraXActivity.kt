@@ -3,6 +3,8 @@ package jokar.ahmadreza.shahidshamsiporuniversity.ui.activity
 import android.app.Activity
 import android.content.ContentValues
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import android.util.Log
@@ -12,68 +14,58 @@ import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.video.*
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
-import jokar.ahmadreza.shahidshamsiporuniversity.R
+import jokar.ahmadreza.shahidshamsiporuniversity.R.layout
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
-import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityCameraBinding
+import jokar.ahmadreza.shahidshamsiporuniversity.databinding.CameraActivityBinding
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
-import java.io.File
-import java.io.FileOutputStream
-import java.io.IOException
+import java.io.*
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import kotlin.math.log
-
-typealias LumaListener = (luma: Double) -> Unit
 
 @AndroidEntryPoint
-class Camera  : ActivityBase<ActivityCameraBinding>(R.layout.activity_camera) {
+class CameraXActivity : ActivityBase<CameraActivityBinding>(layout.camera_activity) {
+    override fun activityB(): Activity = this@CameraXActivity
     private var imageCapture: ImageCapture? = null
-
-    private var videoCapture: VideoCapture<Recorder>? = null
-    private var recording: Recording? = null
-
     private lateinit var cameraExecutor: ExecutorService
-    override fun activityB(): Activity = this@Camera
-
     override fun init() {
-        initConfig()
+        initCamera()
     }
 
     override fun event() {
-
+        binding?.apply {
+            tackPicture.setOnClickListener {
+                takePhoto()
+            }
+        }
     }
 
-    private fun initConfig() {
-        if (allPermissionsGranted()) {
-            startCamera()
-        } else {
-            ActivityCompat.requestPermissions(
-                this, REQUIRED_PERMISSIONS, REQUEST_CODE_PERMISSIONS)
-        }
+    private fun initCamera() {
 
-        // Set up the listeners for take photo and video capture buttons
-        binding?.imageCaptureButton
-            ?.setOnClickListener {
-                takePhoto()
-                DynamicToast.makeSuccess(this@Camera, "با موفقیت عکس ذخیره شد").show()
-                finish()
+        try{
+            if (allPermissionsGranted()) {
+                startCamera()
+            } else {
+                ActivityCompat.requestPermissions(
+                    activityB(),
+                    REQUIRED_PERMISSIONS,
+                    REQUEST_CODE_PERMISSIONS)
             }
-
-
+        }catch (e:Exception){
+            Log.e(TAG, "initCamera: " + e.toString() )
+        }
         cameraExecutor = Executors.newSingleThreadExecutor()
     }
 
     private fun startCamera() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
+
 
         cameraProviderFuture.addListener({
             // Used to bind the lifecycle of cameras to the lifecycle owner
@@ -85,36 +77,17 @@ class Camera  : ActivityBase<ActivityCameraBinding>(R.layout.activity_camera) {
                 .also {
                     it.setSurfaceProvider(binding?.viewFinder?.surfaceProvider)
                 }
-            val recorder = Recorder.Builder()
-                .setQualitySelector(QualitySelector.from(Quality.HIGHEST,
-                    FallbackStrategy.higherQualityOrLowerThan(Quality.SD)))
-                .build()
-            videoCapture = VideoCapture.withOutput(recorder)
 
             imageCapture = ImageCapture.Builder().build()
 
-            /*
-            val imageAnalyzer = ImageAnalysis.Builder().build()
-                .also {
-                    setAnalyzer(
-                        cameraExecutor,
-                        LuminosityAnalyzer { luma ->
-                            Log.d(TAG, "Average luminosity: $luma")
-                        }
-                    )
-                }
-            */
-
-            // Select back camera as a default
             val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
 
             try {
-                // Unbind use cases before rebinding
                 cameraProvider.unbindAll()
 
                 // Bind use cases to camera
                 cameraProvider.bindToLifecycle(
-                    this, cameraSelector, preview, imageCapture, videoCapture)
+                    this, cameraSelector, preview, imageCapture)
 
             } catch (exc: Exception) {
                 Log.e(TAG, "Use case binding failed", exc)
@@ -157,24 +130,66 @@ class Camera  : ActivityBase<ActivityCameraBinding>(R.layout.activity_camera) {
 
                 override fun
                         onImageSaved(output: ImageCapture.OutputFileResults) {
-                    val fileDir = applicationContext.filesDir
-                    val file = File(fileDir, "image.png")
+                    //val msg = "Photo capture succeeded: ${output.savedUri}"
 
-                    val inputStream = output.savedUri?.let { contentResolver.openInputStream(it) }
-                    val outputStream = FileOutputStream(file)
-                    inputStream!!.copyTo(outputStream)
-
-                    val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
-                    val part =
-                        MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
-                    uploadFile(part)
+                  //  Toast.makeText(baseContext, msg, Toast.LENGTH_SHORT).show()
+                //    Log.d(TAG, msg)
+                    uploadFile(uploadFileToServer(output.savedUri!!))
                 }
             }
         )
+
+
+    }
+//    private fun uploadCameraPictureServer(bitmap: Uri?) {
+//        //create a file to write bitmap data
+//        val fileDir = applicationContext.filesDir
+//        val file = File(fileDir, "image.png")
+//        //Convert bitmap to byte array
+////        val bos: ByteArrayOutputStream = ByteArrayOutputStream()
+////        bitmap.compress(Bitmap.CompressFormat.PNG, 0 /*ignored for PNG*/, bos);
+////        val bitmapData: ByteArray = bos.toByteArray()
+//
+////write the bytes in file
+////        var fos: FileOutputStream? = null
+////        try {
+////            fos = FileOutputStream(file)
+////        } catch (e: FileNotFoundException) {
+////            e.printStackTrace();
+////        }
+////        try {
+////            fos?.write(bitmapData);
+////            fos?.flush();
+////            fos?.close();
+////        } catch (e: IOException) {
+////            e.printStackTrace()
+////        }
+//        uploadCameraFile(file)
+//    }
+
+    private fun uploadFileToServer(data: Uri): MultipartBody.Part {
+        val fileDir = applicationContext.filesDir
+        val file = File(fileDir, "image.png")
+        val inputStream = data.let { contentResolver.openInputStream(it) }
+        val outputStream = FileOutputStream(file)
+        inputStream!!.copyTo(outputStream)
+        val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
+        val part =
+            MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
+        return part
+    }
+    private fun uploadCameraFile(file: File) {
+        val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
+        val body: MultipartBody.Part =
+            MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
+        uploadFile(body)
     }
     private fun uploadFile(file: MultipartBody.Part) {
         try {
             viewModel.fetchPhotoUpdate(file)
+//            serverBoolean = false
+//            findInformationAccountServer()
+            finish()
         } catch (e: IOException) {
             Log.e("ahmadreza", "ERR: $e")
         }
@@ -187,20 +202,6 @@ class Camera  : ActivityBase<ActivityCameraBinding>(R.layout.activity_camera) {
     override fun onDestroy() {
         super.onDestroy()
         cameraExecutor.shutdown()
-    }
-
-    companion object {
-        private const val TAG = "CameraXApp"
-        private const val FILENAME_FORMAT = "yyyy-MM-dd-HH-mm-ss-SSS"
-        const val REQUEST_CODE_PERMISSIONS = 10
-        val REQUIRED_PERMISSIONS =
-            mutableListOf(
-                android.Manifest.permission.CAMERA
-            ).apply {
-                if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
-                    add(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                }
-            }.toTypedArray()
     }
 
     override fun onRequestPermissionsResult(
@@ -219,5 +220,18 @@ class Camera  : ActivityBase<ActivityCameraBinding>(R.layout.activity_camera) {
                 finish()
             }
         }
+    }
+    companion object{
+        const val TAG = "CameraXApp"
+        const val FILENAME_FORMAT = "yyyy-MM-dd-HH-mm-ss-SSS"
+        const val REQUEST_CODE_PERMISSIONS = 10
+        val REQUIRED_PERMISSIONS =
+            mutableListOf(
+                android.Manifest.permission.CAMERA
+            ).apply {
+                if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+                    add(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                }
+            }.toTypedArray()
     }
 }

@@ -13,6 +13,9 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
 
     var boolean = false
     override fun init() {
+        initConfigTxt()
+    }
+    private fun initConfigTxt() {
         binding?.txtUserName?.text = sharedPref.findUserName()
     }
 

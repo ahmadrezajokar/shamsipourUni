@@ -3,11 +3,8 @@ package jokar.ahmadreza.shahidshamsiporuniversity.ui.activity
 import android.app.Activity
 import android.content.Intent
 import android.view.LayoutInflater
-import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import com.bumptech.glide.Glide
-import com.dx.dxloadingbutton.lib.LoadingButton
-import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
@@ -18,8 +15,9 @@ import jokar.ahmadreza.shahidshamsiporuniversity.model.ModelNavigation
 
 @AndroidEntryPoint
 class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
-    var _intent: Intent? = null
 
+    var _intent: Intent? = null
+    override fun activityB(): Activity = this@PageActivity
     override fun init() {
         initToollbar()
         setupRecycleView()
@@ -40,10 +38,7 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
     private fun initToollbar() {
         _intent = intent
         binding?.txtToollbar?.text = _intent?.getStringExtra("text_toollbar")
-
     }
-
-    override fun activityB(): Activity = this@PageActivity
 
 
     private fun setupRecycleView() {
@@ -58,54 +53,6 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
 
                 viewBinding.root.setOnClickListener {
                     when (eachItem.name) {
-                        "ریاست دانشکده" -> {
-
-                        }
-                        "دفتر ریاست و روابط عمومی" -> {
-
-                        }
-                        "حراست" -> {
-
-                        }
-                        "امور حقوقی و پاسخگویی به شکایات" -> {
-
-                        }
-                        "درباره دانشکده و روسای پیشین" -> {
-
-                        }
-                        "معرفی نهاد" -> {
-
-                        }
-                        "اخبار نهاد" -> {
-
-                        }
-                        "مرکز آموزش مجازی دانشگاهیان" -> {
-
-                        }
-                        "ازدواج دانشجویی" -> {
-
-                        }
-                        "عمره و عتبات دانشگاهیان" -> {
-
-                        }
-                        "پرسمان" -> {
-
-                        }
-                        "حوزه علوم اسلامی دانشگاهیان" -> {
-
-                        }
-                        "اداری و مالی" -> {
-
-                        }
-                        "آموزشی" -> {
-
-                        }
-                        "پژوهش و فناوری" -> {
-
-                        }
-                        "فرهنگی و دانشجویی" -> {
-
-                        }
                         "گروه کامپیوتر" -> {
 
                         }
@@ -120,13 +67,6 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
                         "گروه علوم پایه و عمومی" -> {
 
                         }
-                        "سامانه آموزشی بوستان" -> {
-
-                        }
-                        "معافیت تحصیلی" -> {
-
-                        }
-
                     }
                 }
             }
@@ -158,10 +98,7 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
                 list.add(Grouping("گروه برق و الکترونیک", R.drawable.university))
                 list.add(Grouping("گروه علوم پایه و عمومی", R.drawable.university))
             }
-            "اعضای هیئت علمی" -> {
-
-            }
-            "خدمات الکترونیک" -> {
+            "هیئت علمی" -> {
 
             }
         }

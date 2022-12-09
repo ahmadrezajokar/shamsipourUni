@@ -8,7 +8,7 @@
 
     <fragment
         android:id="@+id/showCaseFragment"
-        android:name="jokar.ahmadreza.shahidshamsiporuniversity.ui.fragment.bottomnavigation.GroupingFragment"
+        android:name="jokar.ahmadreza.shahidshamsiporuniversity.ui.fragment.GroupingFragment"
         android:label="ShowCaseFragment" >
         <action
             android:id="@+id/action_showCaseFragment_to_learnActivity"

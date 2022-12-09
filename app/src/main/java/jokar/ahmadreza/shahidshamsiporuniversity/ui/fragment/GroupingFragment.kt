@@ -1,4 +1,4 @@
-package jokar.ahmadreza.shahidshamsiporuniversity.ui.fragment.bottomnavigation
+package jokar.ahmadreza.shahidshamsiporuniversity.ui.fragment
 
 import android.content.Intent
 import android.view.LayoutInflater
@@ -12,7 +12,7 @@ import jokar.ahmadreza.shahidshamsiporuniversity.model.Grouping
 import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.PageActivity
 
 @AndroidEntryPoint
-class GroupingFragment() : FragmentBase<FragmentGroupingBinding>(FragmentGroupingBinding::inflate) {
+class GroupingFragment : FragmentBase<FragmentGroupingBinding>(FragmentGroupingBinding::inflate) {
 
     override fun init() {
         setupRecycleView()
@@ -42,34 +42,21 @@ class GroupingFragment() : FragmentBase<FragmentGroupingBinding>(FragmentGroupin
                 viewBinding.root.setOnClickListener {
                     when (eachItem.name) {
                         "حوزه ریاست" -> {
-//                            val intent = Intent(context, PageActivity::class.java)
-//                            intent.putExtra("text_toollbar", eachItem.name)
-//                            startActivity(intent)
+
                         }
                         "نهاد رهبری" -> {
-//                            val intent = Intent(context, PageActivity::class.java)
-//                            intent.putExtra("text_toollbar", eachItem.name)
-//                            startActivity(intent)
+
                         }
                         "معاونت ها" -> {
-//                            val intent = Intent(context, PageActivity::class.java)
-//                            intent.putExtra("text_toollbar", eachItem.name)
-//                            startActivity(intent)
+
                         }
                         "هیئت علمی" -> {
-//                            val intent = Intent(context, LearnActivity::class.java)
-//                            intent.putExtra("text_toollbar", eachItem.name)
-//                            startActivity(intent)
+
                         }
                         "گروه های آموزشی" -> {
                             val intent = Intent(context, PageActivity::class.java)
                             intent.putExtra("text_toollbar", eachItem.name)
                             startActivity(intent)
-                        }
-                        "خدمات الکترونیک" -> {
-//                            val intent = Intent(context, LearnActivity::class.java)
-//                            intent.putExtra("text_toollbar", eachItem.name)
-//                            startActivity(intent)
                         }
                     }
                 }
