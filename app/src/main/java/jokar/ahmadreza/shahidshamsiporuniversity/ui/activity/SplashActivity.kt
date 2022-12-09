@@ -9,7 +9,6 @@ import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivitySplashBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.ui.Activity
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -43,24 +42,44 @@ class SplashActivity : ActivityBase<ActivitySplashBinding>(R.layout.activity_spl
     private fun initNextLayout() {
         lifecycleScope.launch {
             delay(2000)
-            if (!isNetworkConnected()) {
-                binding?.btnTryAgainInternet?.loadingFailed()
-                DynamicToast.makeWarning(this@SplashActivity, "لطفا اینترنت خودرا چک کنید").show()
-            } else {
-                if (sharedPref.findLogin() == true) {
-                    val intent = Intent(this@SplashActivity, Activity::class.java)
-                    binding?.btnTryAgainInternet?.loadingSuccessful()
-                    delay(1000)
-                    startActivity(intent)
-                    finish()
-                } else {
-                    val intent = Intent(this@SplashActivity, LoginActivity::class.java)
-                    binding?.btnTryAgainInternet?.loadingSuccessful()
-                    delay(1000)
-                    startActivity(intent)
-                    finish()
-                }
-            }
+            checkInternet()
+        }
+    }
+
+    private suspend fun checkInternet() {
+        if (!isNetworkConnected()) {
+            binding?.btnTryAgainInternet?.loadingFailed()
+            DynamicToast.makeWarning(this@SplashActivity, "لطفا اینترنت خودرا چک کنید").show()
+        } else {
+            checkLogin()
+        }
+    }
+
+    private suspend fun checkLogin() {
+        if (sharedPref.findLogin() == true) {
+            checkIfLoginSplash()
+        } else {
+            val intent = Intent(this@SplashActivity, LoginActivity::class.java)
+            binding?.btnTryAgainInternet?.loadingSuccessful()
+            delay(1000)
+            startActivity(intent)
+            finish()
+        }
+    }
+
+    private suspend fun checkIfLoginSplash() {
+        if (sharedPref.findUserType().toString().trim() == "Student") {
+            val intent = Intent(this@SplashActivity, Activity::class.java)
+            binding?.btnTryAgainInternet?.loadingSuccessful()
+            delay(1000)
+            startActivity(intent)
+            finish()
+        } else {
+            val intent = Intent(this@SplashActivity, TaskModerLearning::class.java)
+            binding?.btnTryAgainInternet?.loadingSuccessful()
+            delay(1000)
+            startActivity(intent)
+            finish()
         }
     }
 }

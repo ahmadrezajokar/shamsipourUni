@@ -178,12 +178,7 @@ class CameraXActivity : ActivityBase<CameraActivityBinding>(layout.camera_activi
             MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
         return part
     }
-    private fun uploadCameraFile(file: File) {
-        val requestBody = file.asRequestBody("image/*".toMediaTypeOrNull())
-        val body: MultipartBody.Part =
-            MultipartBody.Part.createFormData("profile_picture", file.name, requestBody)
-        uploadFile(body)
-    }
+
     private fun uploadFile(file: MultipartBody.Part) {
         try {
             viewModel.fetchPhotoUpdate(file)

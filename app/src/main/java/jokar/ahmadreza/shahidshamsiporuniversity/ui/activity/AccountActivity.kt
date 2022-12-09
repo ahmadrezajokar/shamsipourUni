@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.util.Log
@@ -12,7 +11,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.cardview.widget.CardView
-import androidx.core.app.ActivityCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.pranavpandey.android.dynamic.toasts.DynamicToast
@@ -30,7 +28,9 @@ import kotlinx.coroutines.launch
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
-import java.io.*
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 
 
 @AndroidEntryPoint
@@ -59,6 +59,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         lifecycleScope.launch {
             if (serverBoolean == true){
                 DynamicToast.make(this@AccountActivity, "در حال دریافت اطلاعات...").show()
+                binding?.edit?.visibility = View.GONE
             }
             delay(1000)
             if (binding?.editName?.text.toString().isEmpty() &&
@@ -167,11 +168,11 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         ) {
             binding?.editSide?.setText("نوع اکانت ثبت نشده است")
         }
-        if (binding?.editSide?.text.toString().trim() == "admin"
-        ) {
-            binding?.editSide?.setText("کارمند")
-        } else {
+        val s = sharedPref.findUserType().toString().trim()
+        if (s == "Student") {
             binding?.editSide?.setText("دانشجو")
+        } else {
+            binding?.editSide?.setText("کارمند")
         }
     }
 
@@ -209,7 +210,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         try {
             viewModel.fetchPhotoUpdate(file)
             serverBoolean = false
-            findInformationAccountServer()
+//            findInformationAccountServer()
         } catch (e: IOException) {
             Log.e("ahmadreza", "ERR: $e")
         }
@@ -251,6 +252,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
     private var resultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
+                binding?.profileAvater?.setImageURI(result.data?.data)
                 result.data?.data?.let {
                     uploadFile(uploadFileImageToServer(it))
                 }
@@ -280,6 +282,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
                         DynamicToast.makeSuccess(this@AccountActivity,
                             "اطلاعات با موفقیت دریافت شد").show()
                     }
+                    binding?.edit?.visibility = View.VISIBLE
                 }
                 is NetworkResult.Error -> {
                     DynamicToast.makeError(
@@ -314,6 +317,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
                 binding?.editLastName?.isEnabled = false
                 binding?.editNumberPhone?.isEnabled = false
                 binding?.editEmail?.isEnabled = false
+                binding?.txtToolbarEdit?.text = "حساب کاربری"
             } else {
                 DynamicToast.makeError(this@AccountActivity,
                     " متاسفانه مشکلی پیش آمده")
@@ -336,10 +340,6 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
             national_number = response.data?.national_number.toString(),
             profile_picture = DataUrl.Base_photo + response.data?.profile_picture.toString()
         )
-    }
-
-    private fun dialogCamera(activity: Activity) {
-
     }
 
 

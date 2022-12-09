@@ -36,7 +36,7 @@ class ViewModelBD @Inject constructor
         repositoryBD.fetchChangePassword(changePasswordModel)
 
     fun fetchPhotoUpdate(profileAvatar: MultipartBody.Part) =
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             repositoryBD.fetchPhotoUpdate(profileAvatar)
         }
 

@@ -25,45 +25,49 @@ class LoginActivity : ActivityBase<ActivityLoginBinding>(R.layout.activity_login
             btnLogin.setOnClickListener {
                 btnLogin.startLoading()
                 lifecycleScope.launch {
-                    if (!binding?.editUserName?.text.toString().isEmpty() &&
-                        !binding?.editPasswordLogin?.text.toString().isEmpty()
-                    ) {
-                        try {
-                            val login = viewModel.findALLDataLogin(
-                                LoginModel(
-                                    binding?.editUserName?.text.toString().trim(),
-                                    binding?.editPasswordLogin?.text.toString().trim()
-                                )
-                            )
-                            if (login.isSuccessful) {
-                                findInformationAccountServer()
-                                sharedPref.apply {
-                                    fetchLogin(true)
-                                    val token = "token  " + login.body()?.token
-                                    fetchHeader(token)
-                                }
-                            } else {
-                                binding?.btnLogin?.loadingFailed()
-                                DynamicToast.makeWarning(
-                                    this@LoginActivity,
-                                    "نام کاربری و رمز عبور اشتباه است"
-                                ).show()
-                            }
-                        } catch (e: Exception) {
-                            binding?.btnLogin?.loadingFailed()
-                            DynamicToast.makeError(this@LoginActivity, "مشلکی از سمت سرور پیش آمده")
-                                .show()
-                        }
-
-                    } else {
-                        binding?.btnLogin?.loadingFailed()
-                        DynamicToast.makeWarning(
-                            this@LoginActivity,
-                            "لطفا فیلد های مورد نیاز رو پرکنید"
-                        ).show()
-                    }
+                    checkEventLogin()
                 }
             }
+        }
+    }
+
+    private suspend fun checkEventLogin() {
+        if (!binding?.editUserName?.text.toString().isEmpty() &&
+            !binding?.editPasswordLogin?.text.toString().isEmpty()
+        ) {
+            try {
+                val login = viewModel.findALLDataLogin(
+                    LoginModel(
+                        binding?.editUserName?.text.toString().trim(),
+                        binding?.editPasswordLogin?.text.toString().trim()
+                    )
+                )
+                if (login.isSuccessful) {
+                    findInformationAccountServer()
+                    sharedPref.apply {
+                        fetchLogin(true)
+                        val token = "token  " + login.body()?.token
+                        fetchHeader(token)
+                    }
+                } else {
+                    binding?.btnLogin?.loadingFailed()
+                    DynamicToast.makeWarning(
+                        this@LoginActivity,
+                        "نام کاربری و رمز عبور اشتباه است"
+                    ).show()
+                }
+            } catch (e: Exception) {
+                binding?.btnLogin?.loadingFailed()
+                DynamicToast.makeError(this@LoginActivity, "مشلکی از سمت سرور پیش آمده")
+                    .show()
+            }
+
+        } else {
+            binding?.btnLogin?.loadingFailed()
+            DynamicToast.makeWarning(
+                this@LoginActivity,
+                "لطفا فیلد های مورد نیاز رو پرکنید"
+            ).show()
         }
     }
 
@@ -87,28 +91,7 @@ class LoginActivity : ActivityBase<ActivityLoginBinding>(R.layout.activity_login
                         profile_picture= DataUrl.Base_photo + response.data?.profile_picture.toString()
                     )
                     lifecycleScope.launch {
-                        if (response.data?.user_type.toString() == "student") {
-                            val intent = Intent(
-                                this@LoginActivity,
-                                jokar.ahmadreza.shahidshamsiporuniversity.ui.Activity::class.java
-                            )
-                            DynamicToast.makeSuccess(this@LoginActivity, "با موفقیت وارد شدین")
-                                .show()
-                            binding?.btnLogin?.loadingSuccessful()
-                            delay(1500)
-                            startActivity(intent)
-                            finish()
-                        } else {
-                            val intent = Intent(
-                                this@LoginActivity, TaskModerLearning::class.java
-                            )
-                            DynamicToast.makeSuccess(this@LoginActivity, "با موفقیت وارد شدین")
-                                .show()
-                            binding?.btnLogin?.loadingSuccessful()
-                            delay(1500)
-                            startActivity(intent)
-                            finish()
-                        }
+                        checkLoginActivity()
                     }
                 }
                 is NetworkResult.Error -> {
@@ -126,6 +109,32 @@ class LoginActivity : ActivityBase<ActivityLoginBinding>(R.layout.activity_login
                 }
                 else -> {}
             }
+        }
+    }
+
+    private suspend fun checkLoginActivity() {
+        val s = sharedPref.findUserType().toString().trim()
+        if (s == "Admin") {
+            val intent = Intent(
+                this@LoginActivity, TaskModerLearning::class.java
+            )
+            DynamicToast.makeSuccess(this@LoginActivity, "با موفقیت وارد شدین")
+                .show()
+            binding?.btnLogin?.loadingSuccessful()
+            delay(1500)
+            startActivity(intent)
+            finish()
+        }else{
+            val intent = Intent(
+                this@LoginActivity,
+                jokar.ahmadreza.shahidshamsiporuniversity.ui.Activity::class.java
+            )
+            DynamicToast.makeSuccess(this@LoginActivity, "با موفقیت وارد شدین")
+                .show()
+            binding?.btnLogin?.loadingSuccessful()
+            delay(1500)
+            startActivity(intent)
+            finish()
         }
     }
 }
