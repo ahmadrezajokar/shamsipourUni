@@ -20,7 +20,7 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
     override fun activityB(): Activity = this@PageActivity
     override fun init() {
         initToollbar()
-        setupRecycleView()
+//        setupRecycleView()
         initNavigation()
     }
 
@@ -30,7 +30,7 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
                 drawerLayoutOpenDrawer(drawerlayout)
             }
             imgNotif.setOnClickListener {
-        //        intentBase(this@PageActivity, MessageActivity::class.java)
+            intentBase(this@PageActivity, MessageActivity::class.java)
             }
         }
     }
@@ -40,70 +40,70 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
         binding?.txtToollbar?.text = _intent?.getStringExtra("text_toollbar")
     }
 
+//
+//    private fun setupRecycleView() {
+//        adapterFunBaseDefult<Grouping, ItemRecycleviewGroupingBinding>(
+//            binding?.recycleView,
+//            setupRecycleViewList(),
+//            GridLayoutManager(this@PageActivity, 2)
+//        ).apply {
+//            expressionViewHolderBinding = { eachItem, viewBinding ->
+//                viewBinding.img.setBackgroundResource(eachItem.img)
+//                viewBinding.text.text = eachItem.name
+//
+//                viewBinding.root.setOnClickListener {
+//                    when (eachItem.name) {
+//                        "گروه کامپیوتر" -> {
+//
+//                        }
+//                        "گروه حسابداری و مدیریت" -> {
+//
+//                        }
+//                        "گروه برق و الکترونیک" -> {
+//                            val intrnt = Intent(this@PageActivity,NoBatActivity::class.java)
+//                            intrnt.putExtra("name_group",eachItem.name)
+//                            startActivity(intrnt)
+//                        }
+//                        "گروه علوم پایه و عمومی" -> {
+//
+//                        }
+//                    }
+//                }
+//            }
+//            expressionOnCreateViewHolder = { viewGroup ->
+//                ItemRecycleviewGroupingBinding.inflate(
+//                    LayoutInflater.from(viewGroup.context),
+//                    viewGroup,
+//                    false
+//                )
+//            }
+//        }
+//    }
 
-    private fun setupRecycleView() {
-        adapterFunBaseDefult<Grouping, ItemRecycleviewGroupingBinding>(
-            binding?.recycleView,
-            setupRecycleViewList(),
-            GridLayoutManager(this@PageActivity, 2)
-        ).apply {
-            expressionViewHolderBinding = { eachItem, viewBinding ->
-                viewBinding.img.setBackgroundResource(eachItem.img)
-                viewBinding.text.text = eachItem.name
-
-                viewBinding.root.setOnClickListener {
-                    when (eachItem.name) {
-                        "گروه کامپیوتر" -> {
-
-                        }
-                        "گروه حسابداری و مدیریت" -> {
-
-                        }
-                        "گروه برق و الکترونیک" -> {
-                            val intrnt = Intent(this@PageActivity,NoBatActivity::class.java)
-                            intrnt.putExtra("name_group",eachItem.name)
-                            startActivity(intrnt)
-                        }
-                        "گروه علوم پایه و عمومی" -> {
-
-                        }
-                    }
-                }
-            }
-            expressionOnCreateViewHolder = { viewGroup ->
-                ItemRecycleviewGroupingBinding.inflate(
-                    LayoutInflater.from(viewGroup.context),
-                    viewGroup,
-                    false
-                )
-            }
-        }
-    }
-
-    private fun setupRecycleViewList(): ArrayList<Grouping> {
-        val list = ArrayList<Grouping>()
-        when (_intent?.getStringExtra("text_toollbar")) {
-            "حوزه ریاست" -> {
-
-            }
-            "نهاد رهبری" -> {
-
-            }
-            "معاونت ها" -> {
-
-            }
-            "گروه های آموزشی" -> {
-                list.add(Grouping("گروه کامپیوتر", R.drawable.university))
-                list.add(Grouping("گروه حسابداری و مدیریت", R.drawable.university))
-                list.add(Grouping("گروه برق و الکترونیک", R.drawable.university))
-                list.add(Grouping("گروه علوم پایه و عمومی", R.drawable.university))
-            }
-            "هیئت علمی" -> {
-
-            }
-        }
-        return list
-    }
+//    private fun setupRecycleViewList(): ArrayList<Grouping> {
+//        val list = ArrayList<Grouping>()
+//        when (_intent?.getStringExtra("text_toollbar")) {
+//            "حوزه ریاست" -> {
+//
+//            }
+//            "نهاد رهبری" -> {
+//
+//            }
+//            "معاونت ها" -> {
+//
+//            }
+//            "گروه های آموزشی" -> {
+////                list.add(Grouping("گروه کامپیوتر", R.drawable.university))
+////                list.add(Grouping("گروه حسابداری و مدیریت", R.drawable.university))
+////                list.add(Grouping("گروه برق و الکترونیک", R.drawable.university))
+////                list.add(Grouping("گروه علوم پایه و عمومی", R.drawable.university))
+//            }
+//            "هیئت علمی" -> {
+//
+//            }
+//        }
+//        return list
+//    }
 
 
     private fun initNavigation() {
@@ -129,9 +129,7 @@ class PageActivity : ActivityBase<ActivityPageBinding>(R.layout.activity_page) {
         val list = ArrayList<ModelNavigation>()
         list.add(ModelNavigation("ویرایش حساب کاربری", R.drawable.edit_profile))
         list.add(ModelNavigation("تغییر رمز ورود", R.drawable.change_password))
-        list.add(ModelNavigation("ثبت تیکت", R.drawable.message_edit))
         list.add(ModelNavigation("پیام ها", R.drawable.message))
-        list.add(ModelNavigation("پشتیبانی", R.drawable.message))
         list.add(ModelNavigation("خروج از حساب کاربری", R.drawable.logout))
         initRecycleViewNavigationMenu(binding?.recycleViewNavi, list)
     }

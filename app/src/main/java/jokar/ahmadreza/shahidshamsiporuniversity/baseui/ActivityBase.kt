@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -30,16 +29,9 @@ import jokar.ahmadreza.shahidshamsiporuniversity.adapterbase.AdapterBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ItemRecycleViewNavigationViewBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.ModelNavigation
 import jokar.ahmadreza.shahidshamsiporuniversity.rv.ViewModelBD
-import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.AccountActivity
-import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.ChangePasswordActivity
-import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.LoginActivity
+import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.*
 import jokar.ahmadreza.shahidshamsiporuniversity.utils.SharedPref
 import me.ibrahimsn.lib.SmoothBottomBar
-import okhttp3.MediaType.Companion.toMediaTypeOrNull
-import okhttp3.MultipartBody
-import okhttp3.RequestBody.Companion.asRequestBody
-import java.io.File
-import java.io.FileOutputStream
 
 //base Activity
 abstract class ActivityBase<VB : ViewBinding>(
@@ -173,12 +165,8 @@ abstract class ActivityBase<VB : ViewBinding>(
                         "تغییر رمز ورود" -> {
                             startActivity(Intent(activityB(), ChangePasswordActivity::class.java))
                         }
-                        "ثبت تیکت" -> {
-                        }
                         "پیام ها" -> {
-                            //   startActivity(Intent(activityB(), MessageActivity::class.java))
-                        }
-                        "پشتیبانی" -> {
+                            checkAccountMessage(this@ActivityBase)
                         }
                         "خروج از حساب کاربری" -> {
                             sharedPref.clearAllData()
@@ -200,6 +188,11 @@ abstract class ActivityBase<VB : ViewBinding>(
         }
     }
 
-
-
+    fun checkAccountMessage(context: Context) {
+        if (sharedPref.findUserType().toString() == "Student") {
+            intentBase(context, MessageActivity::class.java)
+        } else {
+            intentBase(context, TicketActivity::class.java)
+        }
+    }
 }

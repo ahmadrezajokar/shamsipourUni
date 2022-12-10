@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layoutDirection="rtl"
+        android:orientation="vertical"
+        android:textDirection="rtl"
+        >
+        <LinearLayout
+            android:id="@+id/toollbar_mes"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_50sdp"
+            tools:ignore="DuplicateIds">
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/crd_toolbar_message"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:cardElevation="@dimen/_50sdp">
+
+                <LinearLayout
+                    android:id="@+id/toollbar_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/blue"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/_3sdp">
+
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/message"
+                        android:textAllCaps="true"
+                        android:textSize="@dimen/_13sdp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+       <LinearLayout
+           android:layout_width="match_parent"
+           android:layout_below="@id/toollbar_mes"
+           android:layout_height="match_parent"
+           android:gravity="center"
+           android:orientation="vertical"
+           >
+           <androidx.cardview.widget.CardView
+               android:id="@+id/crd_code_student"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:layout_marginStart="@dimen/_30sdp"
+               android:layout_marginTop="@dimen/_10sdp"
+               android:layout_marginEnd="@dimen/_30sdp"
+               app:cardCornerRadius="@dimen/_30sdp"
+               app:cardElevation="@dimen/_30sdp">
+
+               <LinearLayout
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   android:background="@drawable/cover_edit_text"
+                   >
+
+                   <EditText
+                       android:id="@+id/edit_code_student"
+                       android:layout_width="0dp"
+                       android:layout_height="wrap_content"
+                       android:layout_weight="1"
+                       android:autofillHints="name"
+                       android:background="@android:color/transparent"
+                       android:hint="کد دانشجویی"
+                       android:inputType="number"
+                       android:padding="@dimen/_15sdp"
+                       android:textColorHint="@color/whiteandblack"
+                       android:textCursorDrawable="@color/cardview_dark_background" />
+               </LinearLayout>
+           </androidx.cardview.widget.CardView>
+           <androidx.cardview.widget.CardView
+               android:id="@+id/crd_title_message"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:layout_marginStart="@dimen/_30sdp"
+               android:layout_marginTop="@dimen/_10sdp"
+               android:layout_marginEnd="@dimen/_30sdp"
+               app:cardCornerRadius="@dimen/_30sdp"
+               app:cardElevation="@dimen/_30sdp">
+
+               <LinearLayout
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   android:background="@drawable/cover_edit_text"
+                   >
+
+                   <EditText
+                       android:id="@+id/edit_title_message"
+                       android:layout_width="0dp"
+                       android:layout_height="wrap_content"
+                       android:layout_weight="1"
+                       android:autofillHints="name"
+                       android:background="@android:color/transparent"
+                       android:hint="موضوع پیام"
+                       android:inputType="text"
+                       android:padding="@dimen/_15sdp"
+                       android:textColorHint="@color/whiteandblack"
+                       android:textCursorDrawable="@color/cardview_dark_background" />
+               </LinearLayout>
+           </androidx.cardview.widget.CardView>
+           <androidx.cardview.widget.CardView
+               android:id="@+id/crd_description"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:layout_marginStart="@dimen/_30sdp"
+               android:layout_marginTop="@dimen/_10sdp"
+               android:layout_marginEnd="@dimen/_30sdp"
+               android:layout_marginBottom="@dimen/_10sdp"
+               app:cardCornerRadius="@dimen/_30sdp"
+               app:cardElevation="@dimen/_30sdp">
+
+               <LinearLayout
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   android:background="@drawable/cover_edit_text"
+                   >
+
+                   <EditText
+                       android:id="@+id/edit_description"
+                       android:layout_width="0dp"
+                       android:layout_height="wrap_content"
+                       android:layout_weight="1"
+                       android:autofillHints="name"
+                       android:background="@android:color/transparent"
+                       android:hint="@string/description"
+                       android:inputType="text"
+                       android:padding="@dimen/_15sdp"
+                       android:textColorHint="@color/whiteandblack"
+                       android:gravity="top"
+                       />
+               </LinearLayout>
+           </androidx.cardview.widget.CardView>
+           <com.dx.dxloadingbutton.lib.LoadingButton
+               android:id="@+id/btn_success"
+               android:layout_width="match_parent"
+               android:layout_height="@dimen/_50sdp"
+               android:layout_marginStart="@dimen/_30sdp"
+               android:layout_marginTop="@dimen/_20sdp"
+               android:layout_marginEnd="@dimen/_30sdp"
+               app:lb_btnColor="@color/blue"
+               app:lb_btnText="@string/send"
+               app:lb_cornerRadius="@dimen/_30sdp"
+               app:lb_textColor="@color/white" />
+       </LinearLayout>
+    </RelativeLayout>
+</layout>

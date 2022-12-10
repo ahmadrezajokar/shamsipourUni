@@ -43,4 +43,6 @@
     <string name="title_no_bat">موضوع نوبت آموزشی</string>
     <string name="no_bat">نوبت گرفتن</string>
     <string name="info_student">اطلاعات دانشجو</string>
+    <string name="description">توضیحات</string>
+    <string name="send">ارسال</string>
 </resources>

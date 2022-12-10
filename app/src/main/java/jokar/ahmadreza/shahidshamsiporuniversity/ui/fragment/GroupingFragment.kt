@@ -9,10 +9,11 @@ import jokar.ahmadreza.shahidshamsiporuniversity.baseui.FragmentBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.FragmentGroupingBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ItemRecycleviewGroupingBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.Grouping
-import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.PageActivity
+import jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.NoBatActivity
 
 @AndroidEntryPoint
 class GroupingFragment : FragmentBase<FragmentGroupingBinding>(FragmentGroupingBinding::inflate) {
+
 
     override fun init() {
         setupRecycleView()
@@ -29,7 +30,6 @@ class GroupingFragment : FragmentBase<FragmentGroupingBinding>(FragmentGroupingB
         list.add(Grouping("معاونت ها", R.drawable.school))
         list.add(Grouping("گروه های آموزشی", R.drawable.teacher))
         list.add(Grouping("هیئت علمی", R.drawable.graduation))
-        list.add(Grouping("خدمات الکترونیک", R.drawable.graduation))
         adapterFunBaseDefult<Grouping, ItemRecycleviewGroupingBinding>(
             binding?.recycleView,
             list,
@@ -54,9 +54,11 @@ class GroupingFragment : FragmentBase<FragmentGroupingBinding>(FragmentGroupingB
 
                         }
                         "گروه های آموزشی" -> {
-                            val intent = Intent(context, PageActivity::class.java)
-                            intent.putExtra("text_toollbar", eachItem.name)
-                            startActivity(intent)
+//                            val intent = Intent(context, PageActivity::class.java)
+//                            intent.putExtra("text_toollbar", eachItem.name)
+//                            startActivity(intent)
+                            val intrnt = Intent(context, NoBatActivity::class.java)
+                            startActivity(intrnt)
                         }
                     }
                 }

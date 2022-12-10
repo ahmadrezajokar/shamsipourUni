@@ -28,6 +28,7 @@ import com.aghajari.rlottie.AXrLottieImageView
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.adapterbase.AdapterBase
+import jokar.ahmadreza.shahidshamsiporuniversity.utils.SharedPref
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import xyz.schwaab.avvylib.AvatarView
@@ -40,10 +41,12 @@ typealias Inflate<T> = (LayoutInflater, ViewGroup?, Boolean) -> T
 abstract class FragmentBase<VB : ViewBinding>(private val inflate: Inflate<VB>) : Fragment() {
     private var _binding: VB? = null
     val binding get() = _binding
+    lateinit var sharedPref: SharedPref
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         _binding = inflate.invoke(inflater, container, false)
+        sharedPref = SharedPref(requireContext())
         init()
         event()
         return binding?.root

@@ -28,9 +28,6 @@ class TaskModerLearning :
             imgMenu.setOnClickListener {
                 drawerLayoutOpenDrawer(drawerlayout)
             }
-            imgNotif.setOnClickListener {
-                //       intentBase(this@Activity, MessageActivity::class.java)
-            }
         }
     }
 
@@ -93,9 +90,7 @@ class TaskModerLearning :
         val list = ArrayList<ModelNavigation>()
         list.add(ModelNavigation("ویرایش حساب کاربری", R.drawable.edit_profile))
         list.add(ModelNavigation("تغییر رمز ورود", R.drawable.change_password))
-        list.add(ModelNavigation("ثبت تیکت", R.drawable.message_edit))
         list.add(ModelNavigation("پیام ها", R.drawable.message))
-        list.add(ModelNavigation("پشتیبانی", R.drawable.message))
         list.add(ModelNavigation("خروج از حساب کاربری", R.drawable.logout))
         initRecycleViewNavigationMenu(binding?.recycleView, list)
     }
@@ -103,5 +98,9 @@ class TaskModerLearning :
     override fun onResume() {
         super.onResume()
         initNavigation()
+    }
+
+    override fun onBackPressed() {
+        finish()
     }
 }

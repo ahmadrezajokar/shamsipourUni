@@ -1,7 +1,6 @@
 package jokar.ahmadreza.shahidshamsiporuniversity.ui.activity
 
 import android.app.Activity
-import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Color
 import android.util.Log
@@ -32,7 +31,6 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
     var modelTimePersian: String = ""
     var data: String = ""
     private var AdminCode = 1
-    private var _intent: Intent? = null
     override fun init() {
         initConfigTxt()
     }
@@ -42,8 +40,8 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
     }
 
     private fun initConfigTxt() {
-        _intent = intent
-        binding?.txtNoBatLearning?.text = _intent?.getStringExtra("name_group").toString().trim()
+        binding?.txtNoBatLearning?.text =
+            "  نوبت دهی رشته${sharedPref.findFieldStudy().toString().trim()}"
     }
 
     private fun eventConfig() {

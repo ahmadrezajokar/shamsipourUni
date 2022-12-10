@@ -3,32 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/navigation"
-    app:startDestination="@id/showCaseFragment"
+    app:startDestination="@id/groupingFragment"
     tools:ignore="InvalidNavigation">
 
     <fragment
-        android:id="@+id/showCaseFragment"
+        android:id="@+id/groupingFragment"
         android:name="jokar.ahmadreza.shahidshamsiporuniversity.ui.fragment.GroupingFragment"
-        android:label="ShowCaseFragment" >
-        <action
-            android:id="@+id/action_showCaseFragment_to_learnActivity"
-            app:destination="@id/learnActivity" />
-    </fragment>
-    <fragment
-        android:id="@+id/officeFragment"
-        android:name="jokar.ahmadreza.shahidshamsiporuniversity.ui.fragment.bottomnavigation.OfficeFragment"
-        android:label="OfficeFragment" />
-    <activity
-        android:id="@+id/learnActivity"
-        android:name="jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.PageActivity"
-        android:label="LearnActivity" />
-    <fragment
-        android:id="@+id/accountFragment"
-        android:name="jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.AccountActivity"
-        android:label="AccountFragment" />
-    <fragment
-        android:id="@+id/splashFragment"
-        android:name="jokar.ahmadreza.shahidshamsiporuniversity.ui.activity.SplashActivity"
-        android:label="SplashFragment" />
-
+        android:label="GroupingFragment" />
 </navigation>
