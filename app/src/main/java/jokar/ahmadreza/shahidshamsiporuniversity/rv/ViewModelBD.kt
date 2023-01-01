@@ -32,6 +32,22 @@ class ViewModelBD @Inject constructor
         repositoryBD.findInfoAccount().collect { values -> _response.value = values }
     }
 
+    private val _responseNoBatReserved: MutableLiveData<NetworkResult<List<TaskModerModel>>?> =
+        MutableLiveData()
+    val responseNoBatReserved: MutableLiveData<NetworkResult<List<TaskModerModel>>?> =
+        _responseNoBatReserved
+
+    fun findNoBatReserved() = viewModelScope.launch {
+        repositoryBD.findNoBatReserved().collect { values -> _responseNoBatReserved.value = values }
+    }
+
+    private val _responseMessage: MutableLiveData<NetworkResult<List<MessageModel>>?> =
+        MutableLiveData()
+    val responseMessage: MutableLiveData<NetworkResult<List<MessageModel>>?> = _responseMessage
+    fun findMessage() = viewModelScope.launch {
+        repositoryBD.findMessage().collect { values -> _responseMessage.value = values }
+    }
+
     suspend fun findChangePassword(changePasswordModel: ChangePasswordModel) =
         repositoryBD.fetchChangePassword(changePasswordModel)
 
@@ -39,6 +55,8 @@ class ViewModelBD @Inject constructor
         viewModelScope.launch(Dispatchers.IO) {
             repositoryBD.fetchPhotoUpdate(profileAvatar)
         }
+
+    suspend fun fetchMessage(messageModel: MessageModel) =  repositoryBD.fetchMessage(messageModel)
 
 
 }

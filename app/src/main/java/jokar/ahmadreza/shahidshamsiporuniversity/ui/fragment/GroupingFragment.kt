@@ -3,6 +3,7 @@ package jokar.ahmadreza.shahidshamsiporuniversity.ui.fragment
 import android.content.Intent
 import android.view.LayoutInflater
 import androidx.recyclerview.widget.GridLayoutManager
+import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.FragmentBase
@@ -54,11 +55,12 @@ class GroupingFragment : FragmentBase<FragmentGroupingBinding>(FragmentGroupingB
 
                         }
                         "گروه های آموزشی" -> {
-//                            val intent = Intent(context, PageActivity::class.java)
-//                            intent.putExtra("text_toollbar", eachItem.name)
-//                            startActivity(intent)
-                            val intrnt = Intent(context, NoBatActivity::class.java)
-                            startActivity(intrnt)
+                            if (sharedPref.findFieldStudy().toString().trim() == "null"){
+                                DynamicToast.makeWarning(requireContext(),"نوع رشته تحصیلی شما مشخص نشده است لطفا با واحد آموزش تماس داشته باشید").show()
+                            }else{
+                                val intrnt = Intent(context, NoBatActivity::class.java)
+                                startActivity(intrnt)
+                            }
                         }
                     }
                 }

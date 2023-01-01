@@ -79,6 +79,7 @@ class LoginActivity : ActivityBase<ActivityLoginBinding>(R.layout.activity_login
             when (response) {
                 is NetworkResult.Success -> {
                     sharedPref.saveInformationAccount(
+                        id = response.data?.id,
                         first_name = response.data?.first_name.toString(),
                         last_name = response.data?.last_name.toString(),
                         phone_number=  response.data?.phone_number,
@@ -88,7 +89,7 @@ class LoginActivity : ActivityBase<ActivityLoginBinding>(R.layout.activity_login
                         user_type= response.data?.user_type.toString(),
                         field_study = response.data?.field_study.toString(),
                         national_number = response.data?.national_number.toString(),
-                        profile_picture= DataUrl.Base_photo + response.data?.profile_picture.toString()
+                        profile_picture= DataUrl.BASE_URL + response.data?.profile_picture.toString()
                     )
                     lifecycleScope.launch {
                         checkLoginActivity()

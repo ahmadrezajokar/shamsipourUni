@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
+import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.R.id
 import jokar.ahmadreza.shahidshamsiporuniversity.R.layout
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
@@ -117,13 +118,13 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         binding?.editTypeFiled?.setText(response.data?.field_study)
         binding?.editCodeStudent?.setText(response.data?.username.toString())
         binding?.editEmail?.setText(response.data?.email.toString())
-        binding?.profileAvater?.let {
-            Glide.with(applicationContext)
-                .load(sharedPref.findProfilePicture().toString())
-                .circleCrop()
-                .into(it)
-            checkEmplyEditText()
-        }
+            binding?.profileAvater?.let {
+                Glide.with(applicationContext)
+                    .load(sharedPref.findProfilePicture().toString())
+                    .circleCrop()
+                    .into(it)
+            }
+        checkEmplyEditText()
     }
 
     private fun checkEmplyEditText() {
@@ -133,8 +134,8 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         ) {
             binding?.editName?.setText("نام ثبت نشده است")
         }
-        if (binding?.editLastName?.toString()
-                ?.isEmpty() == true or (binding?.editLastName?.text.toString() == "null")
+        if (binding?.editLastName?.text.toString().trim()
+                .isEmpty() or (binding?.editLastName?.text.toString().trim() == "null")
         ) {
             binding?.editLastName?.setText("نام خانوادگی ثبت نشده است")
         }
@@ -302,7 +303,8 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
                     first_name = binding?.editName?.text.toString()
                         .trim(),
                     last_name = binding?.editLastName?.text.toString().trim(),
-                    phone_number = binding?.editNumberPhone?.text.toString().trim().toLong()
+                    phone_number = binding?.editNumberPhone?.text.toString().trim().toLong(),
+                    email = binding?.editEmail?.text?.toString()?.trim()
                 )).isSuccessful
             ) {
                 serverBoolean = false
@@ -329,6 +331,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
 
     private fun saveServerDataInfoSharePre(response: NetworkResult.Success<InfoAccountModel>) {
         sharedPref.saveInformationAccount(
+            id = response.data?.id,
             first_name = response.data?.first_name.toString(),
             last_name = response.data?.last_name.toString(),
             phone_number = response.data?.phone_number.toString(),
@@ -338,7 +341,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
             user_type = response.data?.user_type.toString(),
             field_study = response.data?.field_study.toString(),
             national_number = response.data?.national_number.toString(),
-            profile_picture = DataUrl.Base_photo + response.data?.profile_picture.toString()
+            profile_picture = DataUrl.BASE_URL + response.data?.profile_picture.toString()
         )
     }
 

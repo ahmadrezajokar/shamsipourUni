@@ -131,7 +131,9 @@
                         app:avvy_border_thickness_highlight="@dimen/_4sdp"
                         app:avvy_distance_to_border="@dimen/_5sdp"
                         app:avvy_loading_arches="5"
-                        app:avvy_loading_arches_degree_area="90" />
+                        app:avvy_loading_arches_degree_area="90"
+                        android:src="@drawable/profile_defa"
+                        />
 
                     <TextView
                         android:id="@+id/txt_name_account"

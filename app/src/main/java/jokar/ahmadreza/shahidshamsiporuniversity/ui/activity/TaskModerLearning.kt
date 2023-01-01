@@ -2,8 +2,9 @@ package jokar.ahmadreza.shahidshamsiporuniversity.ui.activity
 
 import android.app.Activity
 import android.view.LayoutInflater
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
+import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.R.layout
@@ -11,7 +12,9 @@ import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityTaskModerLearningBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ItemRecycleViewTaskModerLearningBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.ModelNavigation
-import jokar.ahmadreza.shahidshamsiporuniversity.model.TaskModerLearningModel
+import jokar.ahmadreza.shahidshamsiporuniversity.model.TaskModerModel
+import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
+import mohsen.coder.PersianDate
 
 @AndroidEntryPoint
 class TaskModerLearning :
@@ -20,7 +23,7 @@ class TaskModerLearning :
 
     override fun init() {
         initConfigTxt()
-        setupRecycleView()
+        findNoBatReservedServer()
     }
 
     override fun event() {
@@ -35,27 +38,19 @@ class TaskModerLearning :
         binding?.txtUserName?.text = sharedPref.findUserName()
     }
 
-    private fun setupRecycleView() {
-        val list = ArrayList<TaskModerLearningModel>()
-        list.add(TaskModerLearningModel("احمدرضا جوکار حصاری",
-            "30 دقیقه",
-            "13 دوشنبه 1401",
-            "13:56",
-            "فارغ تحصیلی"))
-        adapterFunBaseDefult<TaskModerLearningModel, ItemRecycleViewTaskModerLearningBinding>(
+    private fun setupRecycleView(list: ArrayList<TaskModerModel>) {
+        adapterFunBaseDefult<TaskModerModel, ItemRecycleViewTaskModerLearningBinding>(
             binding?.recycleViewTask,
-            list,
-            GridLayoutManager(this@TaskModerLearning, 1)
+            list = list,
+            LinearLayoutManager(this@TaskModerLearning, LinearLayoutManager.VERTICAL, false)
         ).apply {
             expressionViewHolderBinding = { eachItem, viewBinding ->
-                viewBinding.nameStudent.text = eachItem.nameStudent
-                viewBinding.timeStudent.text = eachItem.timeStudent
-                viewBinding.startTimeStudent.text = eachItem.startTimeStudent
-                viewBinding.dataHistoryStudent.text = eachItem.dataHistoryStudent
-                viewBinding.titleStudent.text = eachItem.titleStudent
-                viewBinding.root.setOnClickListener {
-
-                }
+//                Log.e("ahmadreza", "setupRecycleView: "+ eachItem.start_date_time )
+//                Log.e("ahmadreza", "setupRecycleViewEnd: "+ eachItem.end_date_time )
+//              2022-12-21T21:48:45+03:30
+//             2022-12-21T21:58:45+03:30
+                viewBinding.dataHistoryStudent.text = splitData(eachItem.start_date_time.toString().trim())
+                viewBinding.startTimeStudent.text =   splitTime(eachItem.start_date_time.toString().trim())
             }
             expressionOnCreateViewHolder = { viewGroup ->
                 ItemRecycleViewTaskModerLearningBinding.inflate(
@@ -65,6 +60,35 @@ class TaskModerLearning :
                 )
             }
         }
+    }
+
+    private fun splitData(startDateTime: String?): String {
+        val history = startDateTime?.split("T")?.first().toString()
+        val day = history.split("-").last().toString()
+        val month = history.split("-").toTypedArray()
+        val Year = history.split("-").first().toString()
+//        persianDate(Year,month,day)
+        return "روز  $day" + "ماه ${month[1]}" + "سال $Year"
+    }
+
+    private fun splitTime(startDateTime: String?): String {
+        val timeSplit = startDateTime?.split("T")?.last().toString()
+        val time = timeSplit.split("+").first().toString()
+        val split = time.split(":").toTypedArray()
+        val hour = split[0]
+        val minute = split[1]
+        val sec = split[2]
+        return time
+    }
+
+    private fun persianDate() {
+//        val persianDate = PersianDate()
+//        val timestamp2 = PersianDate(s).getTimestamp()
+//        val dateDTO = persianDate.
+//
+//        println(dateDTO.year)
+//        println(dateDTO.month)
+//        println(dateDTO.dayOfMonth)
     }
 
     private fun initNavigation() {
@@ -102,5 +126,28 @@ class TaskModerLearning :
 
     override fun onBackPressed() {
         finish()
+    }
+
+
+    private fun findNoBatReservedServer() {
+        viewModel.findNoBatReserved()
+        viewModel.responseNoBatReserved.observe(this) { response ->
+            when (response) {
+                is NetworkResult.Success -> {
+                    val list = ArrayList<TaskModerModel>()
+                    response.data?.let { list.addAll(it) }
+                    setupRecycleView(list)
+                }
+                is NetworkResult.Error -> {
+                    DynamicToast.makeError(
+                        this, " لطفا اینترنت خود را چک کنید"
+                    ).show()
+                }
+                is NetworkResult.Loading -> {
+                    DynamicToast.make(this, "Please Wait").show()
+                }
+                else -> {}
+            }
+        }
     }
 }

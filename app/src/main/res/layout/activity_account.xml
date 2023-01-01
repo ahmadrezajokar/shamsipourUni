@@ -67,7 +67,9 @@
                 app:avvy_loading_arches_degree_area="90"
                 app:avvy_text="Avatar View"
                 app:avvy_text_color="#ccc"
-                app:avvy_text_size="@dimen/_50sdp" />
+                app:avvy_text_size="@dimen/_50sdp"
+                android:src="@drawable/profile_defa"
+                />
         </RelativeLayout>
 
         <androidx.core.widget.NestedScrollView

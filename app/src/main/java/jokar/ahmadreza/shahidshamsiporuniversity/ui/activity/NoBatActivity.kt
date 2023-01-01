@@ -41,7 +41,7 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
 
     private fun initConfigTxt() {
         binding?.txtNoBatLearning?.text =
-            "  نوبت دهی رشته${sharedPref.findFieldStudy().toString().trim()}"
+            "   نوبت دهی رشته  ${sharedPref.findFieldStudy().toString().trim()}"
     }
 
     private fun eventConfig() {
@@ -56,7 +56,7 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
                 if (editTime.text.toString().isNotEmpty() && editDataTime.text.toString()
                         .isNotEmpty() && editTitle.text.toString().isNotEmpty()
                 ) {
-                    val dataFinish = data + " " + timePass + " " + modelTime
+                    val dataFinish = "$data+$timePass"
                     initConfigDataServer(dataFinish)
                     Log.e("ahmadreza", dataFinish)
                 } else {
@@ -68,14 +68,15 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
 
     private fun initConfigDataServer(dataFinish: String) {
         lifecycleScope.launch {
-            if (viewModel.fetchNoBat(NoBatModel(admin = AdminCode,
+            if (viewModel.fetchNoBat(NoBatModel(
+                    //admin = AdminCode,
                     start_data_time = dataFinish)).isSuccessful
             ) {
                 DynamicToast.makeSuccess(this@NoBatActivity, "با موفقیت نوبت شما ثبت شد").show()
                 delay(1000)
                 finish()
             } else {
-                DynamicToast.makeSuccess(this@NoBatActivity,
+                DynamicToast.makeError(this@NoBatActivity,
                     "متاسفانه مشکلی از سمت سرور پیش آمده، دوباره تلاش کنید").show()
             }
         }

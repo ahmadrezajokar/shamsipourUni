@@ -22,6 +22,15 @@ interface Api {
     @GET(DataUrl.infoAccount)
     suspend fun findInfoAccount(): Response<InfoAccountModel>
 
+    @GET(DataUrl.message)
+    suspend fun findMessage(): Response<List<MessageModel>>
+
+    @POST(DataUrl.message)
+    suspend fun fetchMessage(@Body messageModel: MessageModel): Response<MessageModel>
+
+    @GET(DataUrl.noBatReserved)
+    suspend fun findNoBatReserved(): Response<List<TaskModerModel>>
+
     @PUT(DataUrl.change_password)
     suspend fun fetchChangePassword(@Body changePasswordModel: ChangePasswordModel): Response<ChangePasswordModel>
 

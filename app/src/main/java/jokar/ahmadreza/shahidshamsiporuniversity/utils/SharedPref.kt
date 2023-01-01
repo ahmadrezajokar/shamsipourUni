@@ -2,8 +2,6 @@ package jokar.ahmadreza.shahidshamsiporuniversity.utils
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.graphics.Bitmap
-import androidx.activity.result.ActivityResultLauncher
 
 open class SharedPref ( context: Context) {
 
@@ -23,6 +21,7 @@ open class SharedPref ( context: Context) {
     }
 
     fun saveInformationAccount(
+        id: Long?,
         first_name: String,
         last_name: String,
         phone_number: String?,
@@ -34,6 +33,7 @@ open class SharedPref ( context: Context) {
         national_number: String,
         profile_picture: String,
     ) {
+        id?.let { editor.putLong("id", it) }
         editor.putString("first_name", first_name)
         editor.putString("last_name", last_name)
         editor.putString("phone_number",phone_number)
@@ -47,16 +47,17 @@ open class SharedPref ( context: Context) {
         editor.apply()
     }
 
-    fun findFirstName() = preferences.getString("first_name", "first_name")
-    fun findLastName() = preferences.getString("last_name", "last_name")
-    fun findPhoneNumber() = preferences.getString("phone_number", "phone_number")
-    fun findLastLogin() = preferences.getString("last_login", "last_login")
-    fun findUserName() = preferences.getString("username", "username")
-    fun findEmail() = preferences.getString("email", "email")
-    fun findUserType() = preferences.getString("user_type", "user_type")
-    fun findFieldStudy() = preferences.getString("field_study", "field_study")
-    fun findNationalNumber() = preferences.getString("national_number", "national_number")
-    fun findProfilePicture() = preferences.getString("profile_picture", "profile_picture")
+    fun findId() = preferences.getLong("id", 0)
+    fun findFirstName() = preferences.getString("first_name", "")
+    fun findLastName() = preferences.getString("last_name", "")
+    fun findPhoneNumber() = preferences.getString("phone_number", "")
+    fun findLastLogin() = preferences.getString("last_login", "")
+    fun findUserName() = preferences.getString("username", "")
+    fun findEmail() = preferences.getString("email", "")
+    fun findUserType() = preferences.getString("user_type", "")
+    fun findFieldStudy() = preferences.getString("field_study", "")
+    fun findNationalNumber() = preferences.getString("national_number", "")
+    fun findProfilePicture() = preferences.getString("profile_picture", "")
     fun findLogin() = preferences.getBoolean("login", false)
     fun findHeader() = preferences.getString("token", "")
 

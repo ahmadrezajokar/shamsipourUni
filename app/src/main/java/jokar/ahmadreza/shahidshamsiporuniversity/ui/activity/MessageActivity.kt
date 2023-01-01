@@ -1,79 +1,90 @@
 package jokar.ahmadreza.shahidshamsiporuniversity.ui.activity
 
 import android.app.Activity
+import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityMessageBinding
+import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ItemRecycleViewMessageBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.MessageModel
+import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
 
 
 @AndroidEntryPoint
 class MessageActivity : ActivityBase<ActivityMessageBinding>(R.layout.activity_message) {
 
-    val list = ArrayList<MessageModel>()
+
     override fun activityB(): Activity = this@MessageActivity
     override fun init() {
-        configInitEmptyList()
+        findMessageServer()
+        //   setupRecycleView()
     }
 
     override fun event() {
 
     }
 
-    private fun configInitEmptyList(){
-        if (list.isEmpty()){
+    private fun configInitEmptyList(list: ArrayList<MessageModel>) {
+        if (list.isEmpty()) {
             binding?.txtEmpty?.visibility = View.VISIBLE
         }
-        if (list.isNotEmpty()){
+        if (list.isNotEmpty()) {
             binding?.txtEmpty?.visibility = View.GONE
         }
     }
-//    private fun setupRecycleView() {
-//        val list = ArrayList<Grouping>()
-//        list.add(Grouping("حوزه ریاست", R.drawable.boss))
-//        list.add(Grouping("نهاد رهبری", R.drawable.university))
-//        adapterFunBaseDefult<Grouping, ItemRecycleviewGroupingBinding>(
-//            binding?.recycleView,
-//            list,
-//            GridLayoutManager(requireContext(), 2)
-//        ).apply {
-//            expressionViewHolderBinding = { eachItem, viewBinding ->
-//                viewBinding.img.setBackgroundResource(eachItem.img)
-//                viewBinding.text.text = eachItem.name
-//
-//                viewBinding.root.setOnClickListener {
-//                    when (eachItem.name) {
-//                        "حوزه ریاست" -> {
-//
-//                        }
-//                        "نهاد رهبری" -> {
-//
-//                        }
-//                        "معاونت ها" -> {
-//
-//                        }
-//                        "هیئت علمی" -> {
-//
-//                        }
-//                        "گروه های آموزشی" -> {
-////                            val intent = Intent(context, PageActivity::class.java)
-////                            intent.putExtra("text_toollbar", eachItem.name)
-////                            startActivity(intent)
-//                            val intrnt = Intent(context, NoBatActivity::class.java)
-//                            startActivity(intrnt)
-//                        }
-//                    }
-//                }
-//            }
-//            expressionOnCreateViewHolder = { viewGroup ->
-//                ItemRecycleviewGroupingBinding.inflate(
-//                    LayoutInflater.from(viewGroup.context),
-//                    viewGroup,
-//                    false
-//                )
-//            }
-//        }
-//    }
+
+    override fun onResume() {
+        super.onResume()
+        findMessageServer()
+    }
+
+    private fun findMessageServer() {
+        viewModel.findMessage()
+        viewModel.responseMessage.observe(this@MessageActivity) { response ->
+            when (response) {
+                is NetworkResult.Success -> {
+
+                    Log.e("ahmadreza", "message: $response")
+                    val list = ArrayList<MessageModel>()
+                    response.data?.let { list.addAll(it) }
+                    configInitEmptyList(list)
+                    setupRecycleView(list)
+                }
+                is NetworkResult.Error -> {
+                    DynamicToast.makeError(
+                        this, " لطفا اینترنت خود را چک کنید"
+                    ).show()
+                }
+                is NetworkResult.Loading -> {
+                    DynamicToast.make(this, "Please Wait").show()
+                }
+                else -> {}
+            }
+        }
+    }
+
+    private fun setupRecycleView(list: ArrayList<MessageModel>) {
+        adapterFunBaseDefult<MessageModel, ItemRecycleViewMessageBinding>(
+            recyclerView = binding?.recycleView,
+            list = list,
+            manager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        ).apply {
+            expressionViewHolderBinding = { eachItem, viewBinding ->
+                viewBinding.titleStudent.text = eachItem.title
+                viewBinding.disStudent.text = eachItem.description
+            }
+            expressionOnCreateViewHolder = { viewGroup ->
+                ItemRecycleViewMessageBinding.inflate(
+                    LayoutInflater.from(viewGroup.context),
+                    viewGroup,
+                    false
+                )
+            }
+        }
+    }
 }

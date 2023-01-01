@@ -10,7 +10,6 @@
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_margin="@dimen/_30sdp"
             android:src="@drawable/uni_shamsi" />
 
         <com.dx.dxloadingbutton.lib.LoadingButton

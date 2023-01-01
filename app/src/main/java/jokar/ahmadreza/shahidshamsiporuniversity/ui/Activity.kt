@@ -1,7 +1,6 @@
 package jokar.ahmadreza.shahidshamsiporuniversity.ui
 
 import android.app.Activity
-import android.view.View
 import com.bumptech.glide.Glide
 import dagger.hilt.android.AndroidEntryPoint
 import jokar.ahmadreza.shahidshamsiporuniversity.R
@@ -45,17 +44,17 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
             binding?.txtNameAccount?.text =
                 sharedPref.findFirstName().toString() + sharedPref.findLastName().toString()
         }
-        if (sharedPref.findPhoneNumber().toString() == "0") {
+        if (binding?.txtNumberPhone?.text.toString()
+                .isEmpty() or (binding?.txtNumberPhone?.text.toString() == "null")
+        ) {
             binding?.txtNumberPhone?.text = "شماره همراه ثبت نشده است"
-        } else {
-            binding?.txtNumberPhone?.text = sharedPref.findPhoneNumber().toString()
         }
-        binding?.profileAvater?.let {
-            Glide.with(applicationContext)
-                .load(sharedPref.findProfilePicture())
-                .centerCrop()
-                .into(it)
-        }
+            binding?.profileAvater?.let {
+                Glide.with(applicationContext)
+                    .load(sharedPref.findProfilePicture().toString())
+                    .circleCrop()
+                    .into(it)
+            }
         val list = ArrayList<ModelNavigation>()
         list.add(ModelNavigation("ویرایش حساب کاربری", R.drawable.edit_profile))
         list.add(ModelNavigation("تغییر رمز ورود", R.drawable.change_password))

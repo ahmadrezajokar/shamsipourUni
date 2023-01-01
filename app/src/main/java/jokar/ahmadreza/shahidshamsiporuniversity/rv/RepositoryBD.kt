@@ -30,10 +30,26 @@ class RepositoryBD @Inject constructor(
         }.flowOn(Dispatchers.IO)
     }
 
+    suspend fun findNoBatReserved(): Flow<NetworkResult<List<TaskModerModel>>?> {
+        return flow<NetworkResult<List<TaskModerModel>>> {
+            safeApiCall { remoteData.findNoBatReserved() }?.let { it -> emit(it) }
+        }.flowOn(Dispatchers.IO)
+    }
+
+    suspend fun findMessage(): Flow<NetworkResult<List<MessageModel>>> {
+        return flow<NetworkResult<List<MessageModel>>> {
+            safeApiCall { remoteData.findMessage() }?.let { emit(it) }
+        }.flowOn(Dispatchers.IO)
+    }
+
     suspend fun fetchChangePassword(changePasswordModel: ChangePasswordModel) =
         remoteData.fetchChangePassword(changePasswordModel)
 
-    suspend fun fetchPhotoUpdate(profileAvatar: MultipartBody.Part) = remoteData.fetchPhotoUpdate(profileAvatar)
+    suspend fun fetchPhotoUpdate(profileAvatar: MultipartBody.Part) =
+        remoteData.fetchPhotoUpdate(profileAvatar)
+
+    suspend fun fetchMessage(messageModel: MessageModel) =
+        remoteData.fetchMessage(messageModel)
 
 
 }
