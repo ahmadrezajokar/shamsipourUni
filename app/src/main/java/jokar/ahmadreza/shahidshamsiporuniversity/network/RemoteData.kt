@@ -14,5 +14,6 @@ class RemoteData @Inject constructor(private val api: Api) : BaseDataSource() {
     suspend fun findMessage() = api.findMessage()
     suspend fun fetchMessage(messageModel: MessageModel) = api.fetchMessage(messageModel)
     suspend fun fetchChangePassword(changePasswordModel: ChangePasswordModel) = api.fetchChangePassword(changePasswordModel)
+    suspend fun fetchDoneNoBatReserved(doneNoBatModel: DoneNoBatModel) = api.fetchDoneNoBatReserved(doneNoBatModel)
     suspend fun fetchPhotoUpdate(profileAvatar: MultipartBody.Part) = api.fetchPhotoUpdate(profileAvatar)
 }

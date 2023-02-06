@@ -36,9 +36,7 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
 
 
     private fun initNavigation() {
-        if (sharedPref.findFirstName().toString() == "null" && sharedPref.findLastName()
-                .toString() == "null"
-        ) {
+        if (binding?.txtNameAccount?.text.toString() == "null") {
             binding?.txtNameAccount?.text = "نام و نام خانوادگی ثبت نشده است"
         } else {
             binding?.txtNameAccount?.text =
@@ -49,12 +47,16 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
         ) {
             binding?.txtNumberPhone?.text = "شماره همراه ثبت نشده است"
         }
+        if (sharedPref.findProfilePicture().toString().isEmpty()) {
+            binding?.profileAvater?.setImageResource(R.drawable.profile_defa)
+        } else {
             binding?.profileAvater?.let {
                 Glide.with(applicationContext)
                     .load(sharedPref.findProfilePicture().toString())
                     .circleCrop()
                     .into(it)
             }
+        }
         val list = ArrayList<ModelNavigation>()
         list.add(ModelNavigation("ویرایش حساب کاربری", R.drawable.edit_profile))
         list.add(ModelNavigation("تغییر رمز ورود", R.drawable.change_password))

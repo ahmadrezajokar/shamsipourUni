@@ -48,6 +48,7 @@
                     android:background="@android:color/transparent"
                     android:hint="@string/title_no_bat"
                     android:inputType="text"
+                    android:visibility="gone"
                     android:padding="@dimen/_12sdp"
                     android:textColorHint="@color/whiteandblack"
                     android:textCursorDrawable="@color/cardview_dark_background" />

@@ -20,16 +20,21 @@ import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityNoBatBindin
 import jokar.ahmadreza.shahidshamsiporuniversity.model.NoBatModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import okio.use
 
 @AndroidEntryPoint
 class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_bat) {
 
     override fun activityB(): Activity = this@NoBatActivity
     var timePass: String = ""
+    var timeMinute: String = ""
+    var timeHour: String = ""
     var tFCheckSelectTime: Boolean = false
     var modelTime: String = ""
     var modelTimePersian: String = ""
     var data: String = ""
+    var dataDay: String = ""
+    var dataMonth: String = ""
     private var AdminCode = 1
     override fun init() {
         initConfigTxt()
@@ -54,11 +59,13 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
             }
             btnNoBat.setOnClickListener {
                 if (editTime.text.toString().isNotEmpty() && editDataTime.text.toString()
-                        .isNotEmpty() && editTitle.text.toString().isNotEmpty()
+                        .isNotEmpty()
                 ) {
-                    val dataFinish = "$data+$timePass"
-                    initConfigDataServer(dataFinish)
-                    Log.e("ahmadreza", dataFinish)
+                    initConfigDataServer(day = dataDay,
+                        month = dataMonth,
+                        hour = timeHour,
+                        minute = timeMinute)
+                    Log.e("ahmadreza", dataDay  + "///" + dataMonth + "////" + timeHour + "////" + timeMinute)
                 } else {
                     DynamicToast.makeError(this@NoBatActivity, "لطفا جاهای خالی را پرکنید").show()
                 }
@@ -66,19 +73,22 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
         }
     }
 
-    private fun initConfigDataServer(dataFinish: String) {
+    private fun initConfigDataServer(day: String, month: String, hour: String, minute: String) {
         lifecycleScope.launch {
-            if (viewModel.fetchNoBat(NoBatModel(
-                    //admin = AdminCode,
-                    start_data_time = dataFinish)).isSuccessful
-            ) {
-                DynamicToast.makeSuccess(this@NoBatActivity, "با موفقیت نوبت شما ثبت شد").show()
-                delay(1000)
-                finish()
-            } else {
-                DynamicToast.makeError(this@NoBatActivity,
-                    "متاسفانه مشکلی از سمت سرور پیش آمده، دوباره تلاش کنید").show()
-            }
+            val bod = viewModel.fetchNoBat(NoBatModel(
+                day = day,
+                month = month,
+                hour = hour,
+                minute = minute
+            ))
+                if (bod.isSuccessful) {
+                    DynamicToast.makeSuccess(this@NoBatActivity, bod.body()?.msg).show()
+                    delay(1000)
+                    finish()
+                } else {
+                    DynamicToast.makeError(this@NoBatActivity, "لطفا زمان انتحابی در بازه ساعات کاری باشد (۷:۴۵ تا ۱۲ و ۱۳ تا ۱۵)").show()
+                    bod.body()?.msg?.let { Log.e("ahmadreza", it) }
+                }
         }
 
     }
@@ -102,6 +112,8 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
             .setListener(object : PersianPickerListener {
                 override fun onDateSelected(persianPickerDate: PersianPickerDate) {
                     binding?.editDataTime?.setText(persianPickerDate.persianLongDate)
+                    dataDay = persianPickerDate.gregorianDay.toString()
+                    dataMonth = persianPickerDate.gregorianMonth.toString()
                     data =
                         persianPickerDate.gregorianYear.toString() + "-" + persianPickerDate.gregorianMonth.toString() + "-" + persianPickerDate.gregorianDay.toString()
                 }
@@ -124,6 +136,8 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
                 isTrackTouchable = true
                 timeChangedListener = TimeChangedListener { time ->
                     checkCLock(time)
+                    timeHour = time.hour.toString()
+                    timeMinute = time.minute.toString()
                 }
             }
             findViewById<LoadingButton>(R.id.btn_back)?.apply {

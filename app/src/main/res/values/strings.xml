@@ -45,4 +45,5 @@
     <string name="info_student">اطلاعات دانشجو</string>
     <string name="description">توضیحات</string>
     <string name="send">ارسال</string>
+    <string name="done">اتمام وقت</string>
 </resources>

@@ -45,6 +45,9 @@ class RepositoryBD @Inject constructor(
     suspend fun fetchChangePassword(changePasswordModel: ChangePasswordModel) =
         remoteData.fetchChangePassword(changePasswordModel)
 
+    suspend fun fetchDoneNoBatReserved(doneNoBatModel: DoneNoBatModel) =
+        remoteData.fetchDoneNoBatReserved(doneNoBatModel)
+
     suspend fun fetchPhotoUpdate(profileAvatar: MultipartBody.Part) =
         remoteData.fetchPhotoUpdate(profileAvatar)
 

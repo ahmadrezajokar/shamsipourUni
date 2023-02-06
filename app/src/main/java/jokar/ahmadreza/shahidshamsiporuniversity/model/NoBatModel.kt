@@ -5,6 +5,9 @@ import com.squareup.moshi.Json
 
 @Keep
 data class NoBatModel(
-    @Json(name = "start_data_time") val start_data_time: String? = "",
-    @Json(name = "end_data_time") val end_data_time: String? = "",
+    @Json(name = "day") val day: String? = "",
+    @Json(name = "month") val month: String? = "",
+    @Json(name = "hour") val hour: String? = "",
+    @Json(name = "minute") val minute: String? = "",
+    @Json(name = "msg") val msg: String? = ""
 )

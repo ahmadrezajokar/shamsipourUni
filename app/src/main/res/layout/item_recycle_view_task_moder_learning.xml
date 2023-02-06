@@ -16,44 +16,41 @@
             android:layout_margin="@dimen/_10sdp"
             android:layout_height="match_parent">
 
+            <TextView
+                android:id="@+id/name_student"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="@dimen/_12sdp"
+                tools:text="سید علی نقوی" />
+
             <LinearLayout
                 android:id="@+id/linear_top_item"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
+                android:layout_below="@+id/name_student"
                 android:layout_marginStart="@dimen/_10sdp"
                 android:layout_marginEnd="@dimen/_10sdp"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/name_student"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="@dimen/_13sdp"
-                    tools:text="سید علی نقوی" />
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    />
                 <TextView
                     android:id="@+id/start_time_student"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     tools:text="12:56"
                     android:layout_marginEnd="@dimen/_5sdp"
-                    android:textSize="@dimen/_10sdp"
+                    android:textSize="@dimen/_12sdp"
                     />
                 <TextView
                     android:id="@+id/data_history_student"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="@dimen/_10sdp"
+                    android:textSize="@dimen/_12sdp"
                     tools:text="12 دوشنبه 1401" />
             </LinearLayout>
             <LinearLayout
-                android:id="@+id/linear_bottom"
+                android:id="@+id/linear_betwen"
                 android:layout_below="@+id/linear_top_item"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -64,41 +61,58 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="موضوع : " />
-                <TextView
-                    android:id="@+id/title_student"
+                    android:id="@+id/username"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     tools:text="فارغ تحصیلی"
                     android:layout_marginEnd="@dimen/_5sdp"
-                    android:textSize="@dimen/_13sdp"
-                    />
+                    android:textSize="@dimen/_12sdp" />
+
                 <View
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:layout_weight="1"
-                    />
+                    android:layout_weight="1" />
+
                 <TextView
-                    android:id="@+id/time_student"
+                    android:id="@+id/field_study"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="@dimen/_13sdp"
+                    android:textSize="@dimen/_12sdp"
                     tools:text="30 دقیقه" />
             </LinearLayout>
-            <com.dx.dxloadingbutton.lib.LoadingButton
-                android:id="@+id/info_student"
-                android:layout_below="@id/linear_bottom"
+
+            <LinearLayout
+                android:id="@id/linear_bottom"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_marginStart="@dimen/_40sdp"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:layout_marginEnd="@dimen/_40sdp"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/linear_betwen"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/national_numbar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:textSize="@dimen/_12sdp"
+                    tools:text="فارغ تحصیلی" />
+            </LinearLayout>
+
+            <com.dx.dxloadingbutton.lib.LoadingButton
+                android:id="@+id/btn_done"
+                android:layout_width="match_parent"
+                android:layout_below="@id/linear_bottom"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
                 app:lb_btnColor="@color/white"
-                app:lb_btnText="@string/info_student"
+                android:layout_marginStart="@dimen/_60sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_60sdp"
+                app:lb_btnText="@string/done"
                 app:lb_cornerRadius="@dimen/_30sdp"
-                android:layout_marginBottom="@dimen/_10sdp"
                 app:lb_textColor="@color/blue" />
         </RelativeLayout>
     </androidx.cardview.widget.CardView>

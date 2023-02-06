@@ -28,6 +28,9 @@ interface Api {
     @POST(DataUrl.message)
     suspend fun fetchMessage(@Body messageModel: MessageModel): Response<MessageModel>
 
+    @POST(DataUrl.doneNoBatReserved)
+    suspend fun fetchDoneNoBatReserved(@Body doneNoBatModel: DoneNoBatModel): Response<DoneNoBatModel>
+
     @GET(DataUrl.noBatReserved)
     suspend fun findNoBatReserved(): Response<List<TaskModerModel>>
 

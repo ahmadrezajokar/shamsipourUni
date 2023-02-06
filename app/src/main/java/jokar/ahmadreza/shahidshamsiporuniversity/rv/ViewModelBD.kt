@@ -41,6 +41,10 @@ class ViewModelBD @Inject constructor
         repositoryBD.findNoBatReserved().collect { values -> _responseNoBatReserved.value = values }
     }
 
+    suspend fun fetchDoneNoBatReserved(doneNoBatModel: DoneNoBatModel) =
+        repositoryBD.fetchDoneNoBatReserved(doneNoBatModel)
+
+
     private val _responseMessage: MutableLiveData<NetworkResult<List<MessageModel>>?> =
         MutableLiveData()
     val responseMessage: MutableLiveData<NetworkResult<List<MessageModel>>?> = _responseMessage

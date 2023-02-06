@@ -118,12 +118,16 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         binding?.editTypeFiled?.setText(response.data?.field_study)
         binding?.editCodeStudent?.setText(response.data?.username.toString())
         binding?.editEmail?.setText(response.data?.email.toString())
+        if (sharedPref.findProfilePicture().toString() == DataUrl.BASE_URL + "null"){
+            binding?.profileAvater?.setImageResource(R.drawable.profile_defa)
+        }else{
             binding?.profileAvater?.let {
                 Glide.with(applicationContext)
                     .load(sharedPref.findProfilePicture().toString())
                     .circleCrop()
                     .into(it)
             }
+        }
         checkEmplyEditText()
     }
 

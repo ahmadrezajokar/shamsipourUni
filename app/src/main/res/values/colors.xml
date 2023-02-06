@@ -9,5 +9,6 @@
     <color name="white">#FFFFFFFF</color>
     <color name="whiteandblack">#808080</color>
     <color name="blue">#274f7d</color>
+    <color name="red">#FF0000</color>
     <color name="iconcolor">@color/white</color>
 </resources>
