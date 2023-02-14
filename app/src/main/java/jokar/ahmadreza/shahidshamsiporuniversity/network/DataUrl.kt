@@ -2,7 +2,7 @@ package jokar.ahmadreza.shahidshamsiporuniversity.network
 
 class DataUrl   {
     companion object {
-        const val BASE_URL = "http://185.231.59.187:8080"
+        const val BASE_URL = "http://81.90.158.82:8000"
         const val login = "/api/account-auth/login/"
         const val infoAccount = "/api/account/info/"
         const val noBat = "/api/turn/create/"

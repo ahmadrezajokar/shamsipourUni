@@ -4,6 +4,7 @@ import android.content.Intent
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.lifecycleScope
+import com.bumptech.glide.Glide
 import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import dagger.hilt.android.AndroidEntryPoint
 import jokar.ahmadreza.shahidshamsiporuniversity.R
@@ -21,9 +22,10 @@ class SplashActivity : ActivityBase<ActivitySplashBinding>(R.layout.activity_spl
     override fun activityB(): android.app.Activity = this@SplashActivity
 
     override fun init() {
-        initStartLoading()
         initNextLayout()
     }
+
+
 
     private fun initStartLoading() {
         lifecycleScope.launch {
@@ -44,6 +46,7 @@ class SplashActivity : ActivityBase<ActivitySplashBinding>(R.layout.activity_spl
 
     private fun initNextLayout() {
         lifecycleScope.launch {
+            initStartLoading()
             delay(2000)
             checkInternet()
         }
@@ -60,8 +63,8 @@ class SplashActivity : ActivityBase<ActivitySplashBinding>(R.layout.activity_spl
 
     private suspend fun checkLogin() {
         if (sharedPref.findLogin() == true) {
-          findInformationAccountServer()
-    //       checkIfLoginSplash()
+            findInformationAccountServer()
+            //       checkIfLoginSplash()
         } else {
             val intent = Intent(this@SplashActivity, LoginActivity::class.java)
             binding?.btnTryAgainInternet?.loadingSuccessful()
@@ -97,14 +100,14 @@ class SplashActivity : ActivityBase<ActivitySplashBinding>(R.layout.activity_spl
                         id = response.data?.id,
                         first_name = response.data?.first_name.toString(),
                         last_name = response.data?.last_name.toString(),
-                        phone_number=  response.data?.phone_number,
+                        phone_number = response.data?.phone_number,
                         last_login = response.data?.last_login.toString(),
-                        username=  response.data?.username.toString(),
-                        email= response.data?.email.toString(),
-                        user_type= response.data?.user_type.toString(),
+                        username = response.data?.username.toString(),
+                        email = response.data?.email.toString(),
+                        user_type = response.data?.user_type.toString(),
                         field_study = response.data?.field_study.toString(),
                         national_number = response.data?.national_number.toString(),
-                        profile_picture= DataUrl.BASE_URL + response.data?.profile_picture.toString()
+                        profile_picture = DataUrl.BASE_URL + response.data?.profile_picture.toString()
                     )
                     lifecycleScope.launch {
                         checkIfLoginSplash()

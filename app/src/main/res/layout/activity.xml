@@ -141,7 +141,6 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@id/profile_avater"
                         android:layout_marginStart="@dimen/_10sdp"
-                        android:text="احمدرضا جوکار حصاری"
                         android:textSize="@dimen/_12sdp" />
 
                     <TextView
@@ -153,7 +152,6 @@
                         android:layout_marginStart="@dimen/_10sdp"
                         android:layout_marginTop="@dimen/_5sdp"
                         android:layout_marginBottom="@dimen/_10sdp"
-                        android:text="09382322091"
                         android:textSize="@dimen/_12sdp" />
 
                     <View

@@ -3,6 +3,7 @@ package jokar.ahmadreza.shahidshamsiporuniversity.ui.activity
 import android.app.Activity
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.View
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -14,6 +15,7 @@ import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityTaskModerLearningBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ItemRecycleViewTaskModerLearningBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.DoneNoBatModel
+import jokar.ahmadreza.shahidshamsiporuniversity.model.MessageModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.ModelNavigation
 import jokar.ahmadreza.shahidshamsiporuniversity.model.TaskModerModel
 import jokar.ahmadreza.shahidshamsiporuniversity.network.DataUrl
@@ -165,6 +167,7 @@ class TaskModerLearning :
                 is NetworkResult.Success -> {
                     val list = ArrayList<TaskModerModel>()
                     response.data?.let { list.addAll(it) }
+                    configInitEmptyList(list)
                     setupRecycleView(list)
                 }
                 is NetworkResult.Error -> {
@@ -194,6 +197,15 @@ class TaskModerLearning :
                 Log.e("ahmadreza", e.toString())
             }
 
+        }
+    }
+
+    private fun configInitEmptyList(list: ArrayList<TaskModerModel>) {
+        if (list.isEmpty()) {
+            binding?.txtEmpty?.visibility = View.VISIBLE
+        }
+        if (list.isNotEmpty()) {
+            binding?.txtEmpty?.visibility = View.GONE
         }
     }
 }

@@ -58,7 +58,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
 
     private fun updateInfo() {
         lifecycleScope.launch {
-            if (serverBoolean == true){
+            if (serverBoolean == true) {
                 DynamicToast.make(this@AccountActivity, "در حال دریافت اطلاعات...").show()
                 binding?.edit?.visibility = View.GONE
             }
@@ -108,6 +108,24 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         binding?.editNumberPhone?.isEnabled = true
         binding?.editEmail?.isEnabled = true
         binding?.txtToolbarEdit?.text = "ویرایش حساب کاربری"
+        if ((binding?.editName?.text.toString() == "نام ثبت نشده است") or (binding?.editName?.text.toString() == "null")
+        ) {
+            binding?.editName?.text = null
+        }
+        if ((binding?.editLastName?.text.toString()
+                .trim() == "نام خانوادگی ثبت نشده است") or (binding?.editLastName?.text.toString()
+                .trim() == "null")
+        ) {
+            binding?.editLastName?.text = null
+        }
+        if ((binding?.editNumberPhone?.text.toString() == "شماره همراه ثبت نشده است") or (binding?.editNumberPhone?.text.toString() == "null")
+        ) {
+            binding?.editNumberPhone?.text = null
+        }
+        if ((binding?.editEmail?.text.toString() == "ایمیل ثبت نشده است") or (binding?.editEmail?.text.toString() == "null")
+        ) {
+            binding?.editEmail?.text = null
+        }
     }
 
     private fun initFVBInfo(response: NetworkResult.Success<InfoAccountModel>) {
@@ -118,9 +136,9 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         binding?.editTypeFiled?.setText(response.data?.field_study)
         binding?.editCodeStudent?.setText(response.data?.username.toString())
         binding?.editEmail?.setText(response.data?.email.toString())
-        if (sharedPref.findProfilePicture().toString() == DataUrl.BASE_URL + "null"){
+        if (sharedPref.findProfilePicture().toString() == DataUrl.BASE_URL + "null") {
             binding?.profileAvater?.setImageResource(R.drawable.profile_defa)
-        }else{
+        } else {
             binding?.profileAvater?.let {
                 Glide.with(applicationContext)
                     .load(sharedPref.findProfilePicture().toString())
@@ -176,8 +194,10 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         val s = sharedPref.findUserType().toString().trim()
         if (s == "Student") {
             binding?.editSide?.setText("دانشجو")
-        } else {
+            binding?.crdTypeFiled?.visibility  = View.VISIBLE
+         } else {
             binding?.editSide?.setText("کارمند")
+            binding?.crdTypeFiled?.visibility  = View.GONE
         }
     }
 
@@ -185,7 +205,7 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
         dialogBottomNavigation(this@AccountActivity, layout.layout_dialog_camera_gallery).apply {
             findViewById<CardView>(id.btn_camera).apply {
                 this?.setOnClickListener {
-                        startActivity(Intent(this@AccountActivity, CameraXActivity::class.java))
+                    startActivity(Intent(this@AccountActivity, CameraXActivity::class.java))
                     dismiss()
                 }
             }
@@ -253,7 +273,6 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
     }
 
 
-
     private var resultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
@@ -284,8 +303,10 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
                     saveServerDataInfoSharePre(response)
                     initFVBInfo(response)
                     if (serverBoolean == true) {
-                        DynamicToast.makeSuccess(this@AccountActivity,
-                            "اطلاعات با موفقیت دریافت شد").show()
+                        DynamicToast.makeSuccess(
+                            this@AccountActivity,
+                            "اطلاعات با موفقیت دریافت شد"
+                        ).show()
                     }
                     binding?.edit?.visibility = View.VISIBLE
                 }
@@ -301,15 +322,18 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
             }
         }
     }
+
     private fun configServer() {
         lifecycleScope.launch {
-            if (viewModel.fetchUpdateInfo(UInfoAccountModel(
-                    first_name = binding?.editName?.text.toString()
-                        .trim(),
-                    last_name = binding?.editLastName?.text.toString().trim(),
-                    phone_number = binding?.editNumberPhone?.text.toString().trim().toLong(),
-                    email = binding?.editEmail?.text?.toString()?.trim()
-                )).isSuccessful
+            if (viewModel.fetchUpdateInfo(
+                    UInfoAccountModel(
+                        first_name = binding?.editName?.text.toString()
+                            .trim(),
+                        last_name = binding?.editLastName?.text.toString().trim(),
+                        phone_number = binding?.editNumberPhone?.text.toString().trim().toLong(),
+                        email = binding?.editEmail?.text?.toString()?.trim()
+                    )
+                ).isSuccessful
             ) {
                 serverBoolean = false
                 binding?.btnEditInformation?.loadingSuccessful()
@@ -325,8 +349,10 @@ class AccountActivity : ActivityBase<ActivityAccountBinding>(layout.activity_acc
                 binding?.editEmail?.isEnabled = false
                 binding?.txtToolbarEdit?.text = "حساب کاربری"
             } else {
-                DynamicToast.makeError(this@AccountActivity,
-                    " متاسفانه مشکلی پیش آمده")
+                DynamicToast.makeError(
+                    this@AccountActivity,
+                    " متاسفانه مشکلی پیش آمده"
+                )
                     .show()
                 binding?.btnEditInformation?.loadingFailed()
             }

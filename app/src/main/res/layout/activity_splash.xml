@@ -8,9 +8,12 @@
         android:background="@color/white">
 
         <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:src="@drawable/uni_shamsi" />
+            android:id="@+id/photo_splash"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/uni"
+            />
 
         <com.dx.dxloadingbutton.lib.LoadingButton
             android:id="@+id/btn_try_again_internet"

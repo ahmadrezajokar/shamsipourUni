@@ -15,6 +15,7 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
     var boolean = false
     override fun init() {
         initConfigTxt()
+        initNavigation()
     }
     private fun initConfigTxt() {
         binding?.txtUserName?.text = sharedPref.findUserName()
@@ -46,6 +47,8 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
                 .isEmpty() or (binding?.txtNumberPhone?.text.toString() == "null")
         ) {
             binding?.txtNumberPhone?.text = "شماره همراه ثبت نشده است"
+        }else {
+            binding?.txtNumberPhone?.text = sharedPref.findPhoneNumber().toString()
         }
         if (sharedPref.findProfilePicture().toString().isEmpty()) {
             binding?.profileAvater?.setImageResource(R.drawable.profile_defa)

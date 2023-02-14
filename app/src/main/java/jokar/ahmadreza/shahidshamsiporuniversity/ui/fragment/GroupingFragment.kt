@@ -43,16 +43,16 @@ class GroupingFragment : FragmentBase<FragmentGroupingBinding>(FragmentGroupingB
                 viewBinding.root.setOnClickListener {
                     when (eachItem.name) {
                         "حوزه ریاست" -> {
-
+                            DynamicToast.makeWarning(requireContext(),"این قسمت فعلا در دسترس نیست").show()
                         }
                         "نهاد رهبری" -> {
-
+                            DynamicToast.makeWarning(requireContext(),"این قسمت فعلا در دسترس نیست").show()
                         }
                         "معاونت ها" -> {
-
+                            DynamicToast.makeWarning(requireContext(),"این قسمت فعلا در دسترس نیست").show()
                         }
                         "هیئت علمی" -> {
-
+                            DynamicToast.makeWarning(requireContext(),"این قسمت فعلا در دسترس نیست").show()
                         }
                         "گروه های آموزشی" -> {
                             if (sharedPref.findFieldStudy().toString().trim() == "null"){

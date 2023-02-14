@@ -17,6 +17,7 @@ import ir.hamsaa.persiandatepicker.api.PersianPickerListener
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityNoBatBinding
+import jokar.ahmadreza.shahidshamsiporuniversity.model.MessageModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.NoBatModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -46,7 +47,7 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
 
     private fun initConfigTxt() {
         binding?.txtNoBatLearning?.text =
-            "   نوبت دهی رشته  ${sharedPref.findFieldStudy().toString().trim()}"
+            "نوبت دهی رشته تحصیلی ${sharedPref.findFieldStudy().toString().trim()}"
     }
 
     private fun eventConfig() {
@@ -56,6 +57,12 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
             }
             imgTime.setOnClickListener {
                 timePicker()
+            }
+            editTime.setOnClickListener {
+                DynamicToast.makeWarning(this@NoBatActivity,"لطفا بر روی ایکن مورد نظر کلید کنید").show()
+            }
+            editDataTime.setOnClickListener {
+                DynamicToast.makeWarning(this@NoBatActivity,"لطفا بر روی ایکن مورد نظر کلید کنید").show()
             }
             btnNoBat.setOnClickListener {
                 if (editTime.text.toString().isNotEmpty() && editDataTime.text.toString()
@@ -83,6 +90,7 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
             ))
                 if (bod.isSuccessful) {
                     DynamicToast.makeSuccess(this@NoBatActivity, bod.body()?.msg).show()
+                    initConfigServerMessageTicket(sharedPref.findUserName().toString().toLong(),binding?.editTime.toString().trim(),binding?.editDataTime.toString().trim())
                     delay(1000)
                     finish()
                 } else {
@@ -174,6 +182,18 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
             modelTime = "Fm"
             modelTimePersian = "بعد از ظهر"
             tFCheckSelectTime = true
+        }
+    }
+
+    private fun initConfigServerMessageTicket(editCodeStudent:Long,time:String,hestory:String) {
+        lifecycleScope.launch {
+            viewModel.fetchMessage(
+                MessageModel(
+                    title =  "رزرو نوبت آموزشی",
+                    description =" نوبت آموزشی ثبت شده دارید"+""+ "ساعت $time " +"شما در تاریخ $hestory "
+                        .trim(), user = editCodeStudent
+                )
+            )
         }
     }
 }
