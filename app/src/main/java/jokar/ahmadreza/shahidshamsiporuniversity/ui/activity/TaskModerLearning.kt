@@ -15,11 +15,11 @@ import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityTaskModerLearningBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ItemRecycleViewTaskModerLearningBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.DoneNoBatModel
-import jokar.ahmadreza.shahidshamsiporuniversity.model.MessageModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.ModelNavigation
 import jokar.ahmadreza.shahidshamsiporuniversity.model.TaskModerModel
 import jokar.ahmadreza.shahidshamsiporuniversity.network.DataUrl
 import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import mohsen.coder.PersianDate
 
@@ -52,17 +52,13 @@ class TaskModerLearning :
             LinearLayoutManager(this@TaskModerLearning, LinearLayoutManager.VERTICAL, false)
         ).apply {
             expressionViewHolderBinding = { eachItem, viewBinding ->
-//                Log.e("ahmadreza", "setupRecycleView: "+ eachItem.start_date_time )
-//                Log.e("ahmadreza", "setupRecycleViewEnd: "+ eachItem.end_date_time )
-//              2022-12-21T21:48:45+03:30
-//             2022-12-21T21:58:45+03:30
                 viewBinding.dataHistoryStudent.text =
                     splitData(eachItem.start_date_time.toString().trim())
                 viewBinding.startTimeStudent.text =
                     splitTime(eachItem.start_date_time.toString().trim())
                 if (!(eachItem.infoAccountModel.first_name.toString() == "null" || eachItem.infoAccountModel.last_name.toString() == "null")) {
                     viewBinding.nameStudent.text =
-                        eachItem.infoAccountModel.first_name.toString() + eachItem.infoAccountModel.last_name.toString()
+                        eachItem.infoAccountModel.first_name.toString() + " "  + eachItem.infoAccountModel.last_name.toString()
                 } else {
                     viewBinding.nameStudent.text = "نام و نام خانوادگی دانشجو ثبت نشده است"
                 }
@@ -74,20 +70,18 @@ class TaskModerLearning :
                     viewBinding.nationalNumbar.text = "کد ملی دانشجو ثبت نشده است"
                 }
                 if (eachItem.infoAccountModel.field_study.toString() != "null") {
-                    viewBinding.fieldStudy.text =
-                        eachItem.infoAccountModel.field_study.toString()
+                    viewBinding.fieldStudy.text = eachItem.infoAccountModel.field_study.toString()
                 } else {
                     viewBinding.fieldStudy.text = "رشته دانشجو ثبت نشده است"
                 }
                 viewBinding.btnDone.setOnClickListener {
-                    findDoneNoBatReservedServer(eachItem.id)
+                    viewBinding.btnDone.startLoading()
+                    findDoneNoBatReservedServer(eachItem.id, viewBinding)
                 }
             }
             expressionOnCreateViewHolder = { viewGroup ->
                 ItemRecycleViewTaskModerLearningBinding.inflate(
-                    LayoutInflater.from(viewGroup.context),
-                    viewGroup,
-                    false
+                    LayoutInflater.from(viewGroup.context), viewGroup, false
                 )
             }
         }
@@ -116,7 +110,6 @@ class TaskModerLearning :
         return jalaliDate.toJalali().toString()
     }
 
-
     private fun initNavigation() {
         if (sharedPref.findFirstName().toString() == "null" && sharedPref.findLastName()
                 .toString() == "null"
@@ -124,7 +117,7 @@ class TaskModerLearning :
             binding?.txtNameAccount?.text = "نام و نام خانوادگی ثبت نشده است"
         } else {
             binding?.txtNameAccount?.text =
-                sharedPref.findFirstName().toString() + sharedPref.findLastName().toString()
+                sharedPref.findFirstName().toString() + " " + sharedPref.findLastName().toString()
         }
         if (sharedPref.findPhoneNumber().toString() == "0") {
             binding?.txtNumberPhone?.text = "شماره همراه ثبت نشده است"
@@ -135,9 +128,7 @@ class TaskModerLearning :
             binding?.profileAvater?.setImageResource(R.drawable.profile_defa)
         } else {
             binding?.profileAvater?.let {
-                Glide.with(applicationContext)
-                    .load(sharedPref.findProfilePicture())
-                    .centerCrop()
+                Glide.with(applicationContext).load(sharedPref.findProfilePicture()).centerCrop()
                     .into(it)
             }
         }
@@ -183,18 +174,25 @@ class TaskModerLearning :
         }
     }
 
-    private fun findDoneNoBatReservedServer(id: Int?) {
+    private fun findDoneNoBatReservedServer(
+        id: Int?,
+        viewBinding: ItemRecycleViewTaskModerLearningBinding,
+    ) {
         lifecycleScope.launch {
             try {
                 if (viewModel.fetchDoneNoBatReserved(DoneNoBatModel(id = id.toString())).isSuccessful) {
+                    viewBinding.btnDone.loadingSuccessful()
+                    delay(500)
                     DynamicToast.makeSuccess(this@TaskModerLearning, "با موفقیت انجام شد").show()
                     findNoBatReservedServer()
                 } else {
                     DynamicToast.makeWarning(this@TaskModerLearning, "لطفا اینترنت خود را چک کنید")
                         .show()
+                    viewBinding.btnDone.loadingFailed()
                 }
             } catch (e: Exception) {
                 Log.e("ahmadreza", e.toString())
+                viewBinding.btnDone.loadingFailed()
             }
 
         }

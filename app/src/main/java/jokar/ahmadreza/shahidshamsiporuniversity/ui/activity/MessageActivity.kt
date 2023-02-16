@@ -13,6 +13,7 @@ import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityMessageBind
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ItemRecycleViewMessageBinding
 import jokar.ahmadreza.shahidshamsiporuniversity.model.MessageModel
 import jokar.ahmadreza.shahidshamsiporuniversity.network.NetworkResult
+import mohsen.coder.PersianDate
 
 
 @AndroidEntryPoint
@@ -75,8 +76,9 @@ class MessageActivity : ActivityBase<ActivityMessageBinding>(R.layout.activity_m
             manager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         ).apply {
             expressionViewHolderBinding = { eachItem, viewBinding ->
-                viewBinding.titleStudent.text = eachItem.title
-                viewBinding.disStudent.text = eachItem.description
+                    viewBinding.titleStudent.text = eachItem.title
+                    viewBinding.disStudent.text = eachItem.description
+                    viewBinding.nameAdmin.text = "پیام از کارشناس رشته"
             }
             expressionOnCreateViewHolder = { viewGroup ->
                 ItemRecycleViewMessageBinding.inflate(

@@ -65,7 +65,7 @@
         android:id="@+id/txt_empty"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="شما پیامی از سمت اموزش ندارید"
+        android:text="شما پیامی ندارید"
        android:textColor="@color/blue"
         android:textSize="@dimen/_15sdp"
         android:gravity="center"

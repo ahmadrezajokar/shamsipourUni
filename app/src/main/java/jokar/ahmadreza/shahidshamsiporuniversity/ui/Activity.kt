@@ -17,6 +17,7 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
         initConfigTxt()
         initNavigation()
     }
+
     private fun initConfigTxt() {
         binding?.txtUserName?.text = sharedPref.findUserName()
 
@@ -40,14 +41,13 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
         if (binding?.txtNameAccount?.text.toString() == "null") {
             binding?.txtNameAccount?.text = "نام و نام خانوادگی ثبت نشده است"
         } else {
-            binding?.txtNameAccount?.text =
-                sharedPref.findFirstName().toString() + sharedPref.findLastName().toString()
+            binding?.txtNameAccount?.text ="  ${sharedPref.findFirstName().toString()}    ${sharedPref.findLastName().toString()}  "
         }
         if (binding?.txtNumberPhone?.text.toString()
                 .isEmpty() or (binding?.txtNumberPhone?.text.toString() == "null")
         ) {
             binding?.txtNumberPhone?.text = "شماره همراه ثبت نشده است"
-        }else {
+        } else {
             binding?.txtNumberPhone?.text = sharedPref.findPhoneNumber().toString()
         }
         if (sharedPref.findProfilePicture().toString().isEmpty()) {
@@ -67,6 +67,7 @@ class Activity : ActivityBase<ActivityBinding>(R.layout.activity) {
         list.add(ModelNavigation("خروج از حساب کاربری", R.drawable.logout))
         initRecycleViewNavigationMenu(binding?.recycleView, list)
     }
+
     override fun onResume() {
         super.onResume()
         initNavigation()

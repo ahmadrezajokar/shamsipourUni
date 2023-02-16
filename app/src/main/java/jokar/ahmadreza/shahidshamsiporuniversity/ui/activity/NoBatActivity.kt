@@ -17,11 +17,9 @@ import ir.hamsaa.persiandatepicker.api.PersianPickerListener
 import jokar.ahmadreza.shahidshamsiporuniversity.R
 import jokar.ahmadreza.shahidshamsiporuniversity.baseui.ActivityBase
 import jokar.ahmadreza.shahidshamsiporuniversity.databinding.ActivityNoBatBinding
-import jokar.ahmadreza.shahidshamsiporuniversity.model.MessageModel
 import jokar.ahmadreza.shahidshamsiporuniversity.model.NoBatModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import okio.use
 
 @AndroidEntryPoint
 class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_bat) {
@@ -47,7 +45,7 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
 
     private fun initConfigTxt() {
         binding?.txtNoBatLearning?.text =
-            "نوبت دهی رشته تحصیلی ${sharedPref.findFieldStudy().toString().trim()}"
+            "رشته تحصیلی ${sharedPref.findFieldStudy().toString().trim()}"
     }
 
     private fun eventConfig() {
@@ -59,20 +57,33 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
                 timePicker()
             }
             editTime.setOnClickListener {
-                DynamicToast.makeWarning(this@NoBatActivity,"لطفا بر روی ایکن مورد نظر کلید کنید").show()
+                DynamicToast.makeWarning(
+                    this@NoBatActivity,
+                    "لطفا بر روی ایکن مورد نظر کلید کنید"
+                )
+                    .show()
             }
             editDataTime.setOnClickListener {
-                DynamicToast.makeWarning(this@NoBatActivity,"لطفا بر روی ایکن مورد نظر کلید کنید").show()
+                DynamicToast.makeWarning(
+                    this@NoBatActivity,
+                    "لطفا بر روی ایکن مورد نظر کلید کنید"
+                )
+                    .show()
             }
             btnNoBat.setOnClickListener {
                 if (editTime.text.toString().isNotEmpty() && editDataTime.text.toString()
                         .isNotEmpty()
                 ) {
-                    initConfigDataServer(day = dataDay,
+                    initConfigDataServer(
+                        day = dataDay,
                         month = dataMonth,
                         hour = timeHour,
-                        minute = timeMinute)
-                    Log.e("ahmadreza", dataDay  + "///" + dataMonth + "////" + timeHour + "////" + timeMinute)
+                        minute = timeMinute
+                    )
+                    Log.e(
+                        "ahmadreza",
+                        dataDay + "///" + dataMonth + "////" + timeHour + "////" + timeMinute
+                    )
                 } else {
                     DynamicToast.makeError(this@NoBatActivity, "لطفا جاهای خالی را پرکنید").show()
                 }
@@ -82,24 +93,34 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
 
     private fun initConfigDataServer(day: String, month: String, hour: String, minute: String) {
         lifecycleScope.launch {
-            val bod = viewModel.fetchNoBat(NoBatModel(
-                day = day,
-                month = month,
-                hour = hour,
-                minute = minute
-            ))
-                if (bod.isSuccessful) {
+            val bod = viewModel.fetchNoBat(
+                NoBatModel(
+                    day = day,
+                    month = month,
+                    hour = hour,
+                    minute = minute
+                )
+            )
+            if (bod.isSuccessful) {
+                if (bod.body()?.status.toString() == "201") {
                     DynamicToast.makeSuccess(this@NoBatActivity, bod.body()?.msg).show()
-                    initConfigServerMessageTicket(sharedPref.findUserName().toString().toLong(),binding?.editTime.toString().trim(),binding?.editDataTime.toString().trim())
                     delay(1000)
                     finish()
                 } else {
-                    DynamicToast.makeError(this@NoBatActivity, "لطفا زمان انتحابی در بازه ساعات کاری باشد (۷:۴۵ تا ۱۲ و ۱۳ تا ۱۵)").show()
-                    bod.body()?.msg?.let { Log.e("ahmadreza", it) }
+                    DynamicToast.makeWarning(this@NoBatActivity, "این تایم قبلا رزرو شده است")
+                        .show()
                 }
+            } else {
+                DynamicToast.makeError(
+                    this@NoBatActivity,
+                    "لطفا زمان انتحابی در بازه ساعات کاری باشد (۷:۴۵ تا ۱۲ و ۱۳ تا ۱۵)"
+                ).show()
+                bod.body()?.msg?.let { Log.e("ahmadreza", it) }
+            }
         }
 
     }
+
 
     private fun dataPicker() {
         val picker = PersianDatePickerDialog(this@NoBatActivity)
@@ -111,9 +132,11 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
             .setMaxYear(PersianDatePickerDialog.THIS_YEAR)
             .setMaxMonth(12)
             .setMaxDay(PersianDatePickerDialog.THIS_DAY)
-            .setInitDate(PersianDatePickerDialog.THIS_YEAR,
+            .setInitDate(
+                PersianDatePickerDialog.THIS_YEAR,
                 PersianDatePickerDialog.THIS_MONTH,
-                PersianDatePickerDialog.THIS_DAY)
+                PersianDatePickerDialog.THIS_DAY
+            )
             .setActionTextColor(Color.GRAY)
             .setTitleType(PersianDatePickerDialog.WEEKDAY_DAY_MONTH_YEAR)
             .setShowInBottomSheet(true)
@@ -135,9 +158,11 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
     private fun timePicker() {
         dialogBottomNavigation(this@NoBatActivity, R.layout.layout_time_picker_dialog).apply {
             fun dpToPx(dp: Float): Float = TypedValue
-                .applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+                .applyDimension(
+                    TypedValue.COMPLEX_UNIT_DIP,
                     dp,
-                    Resources.getSystem().displayMetrics)
+                    Resources.getSystem().displayMetrics
+                )
             findViewById<com.sztorm.timepicker.TimePicker>(R.id.picker)?.apply {
                 trackSize = dpToPx(40F)
                 pointerRadius = dpToPx(25F)
@@ -160,7 +185,10 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
                         dismiss()
                         tFCheckSelectTime = false
                     } else {
-                        DynamicToast.makeWarning(this@NoBatActivity, "لطغا اول تایم را انتخاب کنید")
+                        DynamicToast.makeWarning(
+                            this@NoBatActivity,
+                            "لطغا اول تایم را انتخاب کنید"
+                        )
                             .show()
                     }
                 }
@@ -185,17 +213,6 @@ class NoBatActivity : ActivityBase<ActivityNoBatBinding>(R.layout.activity_no_ba
         }
     }
 
-    private fun initConfigServerMessageTicket(editCodeStudent:Long,time:String,hestory:String) {
-        lifecycleScope.launch {
-            viewModel.fetchMessage(
-                MessageModel(
-                    title =  "رزرو نوبت آموزشی",
-                    description =" نوبت آموزشی ثبت شده دارید"+""+ "ساعت $time " +"شما در تاریخ $hestory "
-                        .trim(), user = editCodeStudent
-                )
-            )
-        }
-    }
 }
 
 

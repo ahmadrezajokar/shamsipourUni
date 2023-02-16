@@ -24,7 +24,6 @@
                 android:layout_marginStart="@dimen/_10sdp"
                 android:layout_marginEnd="@dimen/_10sdp"
                 android:gravity="center"
-                android:text="پیام از کارشناس رشته"
                 android:textSize="@dimen/_12sdp" />
 
             <LinearLayout

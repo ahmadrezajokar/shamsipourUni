@@ -35,27 +35,36 @@ class TicketActivity : ActivityBase<ActivityTicketBinding>(R.layout.activity_tic
                     .isNotEmpty()
             ) {
 
-                if (viewModel.fetchMessage(MessageModel(
-                        title = binding?.editTitleMessage?.text.toString().trim(),
-                        description = binding?.editDescription?.text.toString()
-                            .trim(), user = binding?.editCodeStudent?.text.toString().toLong()
-                    )).isSuccessful
+                if (viewModel.fetchMessage(
+                        MessageModel(
+                            title = binding?.editTitleMessage?.text.toString().trim(),
+                            description = binding?.editDescription?.text.toString()
+                                .trim(),
+                            user = binding?.editCodeStudent?.text.toString().toLong()
+                        )
+                    ).isSuccessful
                 ) {
                     binding?.btnSuccess?.loadingSuccessful()
-                    DynamicToast.makeSuccess(this@TicketActivity,
-                        "با موفقیت پیام ارسال شد").show()
+                    DynamicToast.makeSuccess(
+                        this@TicketActivity,
+                        "با موفقیت پیام ارسال شد"
+                    ).show()
                     delay(1000)
                     finish()
                 } else {
-                    DynamicToast.makeError(this@TicketActivity,
-                        " متاسفانه مشکلی پیش آمده")
+                    DynamicToast.makeError(
+                        this@TicketActivity,
+                        " متاسفانه مشکلی پیش آمده"
+                    )
                         .show()
                     binding?.btnSuccess?.loadingFailed()
                 }
             } else {
                 binding?.btnSuccess?.loadingFailed()
-                DynamicToast.makeWarning(this@TicketActivity,
-                    "لطفا فیلد های مورد نظر را پر کنید").show()
+                DynamicToast.makeWarning(
+                    this@TicketActivity,
+                    "لطفا فیلد های مورد نظر را پر کنید"
+                ).show()
             }
         }
     }
